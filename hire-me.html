@@ -319,9 +319,10 @@ class Component extends DCLogic {
 </style>
 <style>
 html,body{margin:0;background:#fbfbfa;color:#111;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-@media(pointer:fine){html,body,a,button,input,textarea,select,[role="button"],label{cursor:none}}
+@media(pointer:fine){*,*::before,*::after{cursor:none!important}}
 .sunflower-cursor{position:fixed;left:0;top:0;width:72px;height:72px;object-fit:contain;pointer-events:none;z-index:2147483647;opacity:0;transform:translate3d(-100px,-100px,0);transform-origin:center;will-change:transform;transition:opacity .12s ease,filter .18s ease;filter:drop-shadow(0 3px 4px rgba(17,17,17,.12))}
 .sunflower-cursor.is-visible{opacity:1}
+@media(max-width:600px){.sunflower-cursor{width:56px;height:56px}}
 *{box-sizing:border-box}
 a{color:#111;text-decoration:none}
 a:hover{color:#d4491f}

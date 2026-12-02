@@ -11,9 +11,8 @@
     cursorId: 'sunflower-cursor',
   };
 
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!finePointer || reducedMotion) return;
+  if (reducedMotion) return;
 
   const rand = (min, max) => min + Math.random() * (max - min);
   const layer = document.createElement('div');

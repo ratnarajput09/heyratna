@@ -1,6 +1,4 @@
 (function () {
-  if (!window.matchMedia('(pointer: fine)').matches) return;
-
   const cursor = document.createElement('img');
   cursor.src = 'sunflower-cursor.png';
   cursor.alt = '';
@@ -16,27 +14,41 @@
   let targetX = -100;
   let targetY = -100;
   let visible = false;
+  let hideTimer;
 
   function animate() {
     x += (targetX - x) * 0.22;
     y += (targetY - y) * 0.22;
-    cursor.style.transform = 'translate3d(' + (x - 36) + 'px,' + (y - 36) + 'px,0)';
+    cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%, -50%)';
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);
 
-  document.addEventListener('mousemove', function (event) {
+  function showAt(event) {
     targetX = event.clientX;
     targetY = event.clientY;
+    clearTimeout(hideTimer);
     if (!visible) {
       visible = true;
       cursor.classList.add('is-visible');
     }
-  });
+  }
 
-  document.addEventListener('mouseleave', function () {
+  function hide() {
     visible = false;
     cursor.classList.remove('is-visible');
+  }
+
+  document.addEventListener('pointermove', showAt);
+  document.addEventListener('pointerdown', showAt);
+
+  document.addEventListener('pointerup', function (event) {
+    if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+      hideTimer = setTimeout(hide, 900);
+    }
   });
+
+  document.addEventListener('pointercancel', hide);
+  document.addEventListener('mouseleave', hide);
 
 })();
