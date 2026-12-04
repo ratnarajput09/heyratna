@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EVIRA — a product design case study by Ratna Rajput.">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>EVIRA — Ratna Rajput</title>
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("c0781ea2f2901382.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Caveat Brush";
+      src: url("db29dca26092755d.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #111;
+      --muted: #65655f;
+      --paper: #fffefa;
+      --cream: #efe5cc;
+      --orange: #d4491f;
+      --yellow: #ffd84d;
+      --blue: #2440b8;
+      --line: #e6e3dc;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: var(--ink);
+      background: #fbfbfa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        linear-gradient(rgba(230,230,227,.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230,230,227,.45) 1px, transparent 1px),
+        #fbfbfa;
+      background-size: 96px 96px;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+    .site-header {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 1.15rem clamp(1.1rem, 4vw, 3rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .wordmark {
+      color: var(--ink);
+      font: 1.55rem "Caveat Brush", cursive;
+      text-decoration: none;
+      transform: rotate(-2deg);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 44px;
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration-color: var(--orange);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    .reader {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 3rem;
+    }
+    .reader-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin: 0 0 1.5rem;
+    }
+    .reader-intro p { margin: 0; }
+    .reader-label {
+      color: var(--muted);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .reader-note {
+      color: var(--blue);
+      font: 1.3rem "Caveat Brush", cursive;
+      transform: rotate(-3deg);
+    }
+    .folder {
+      position: relative;
+      isolation: isolate;
+      padding-left: clamp(1.1rem, 6vw, 4.2rem);
+      perspective: 1800px;
+    }
+    .folder::before {
+      position: absolute;
+      z-index: -2;
+      inset: .6rem auto .5rem 0;
+      width: clamp(1.8rem, 8vw, 5.3rem);
+      border: 1px solid #d5c6a5;
+      border-radius: 5px 0 0 5px;
+      background: linear-gradient(90deg, #e6d9bb, #f1e7d0 75%, #d7c9a9);
+      box-shadow: inset -7px 0 10px rgba(90,66,35,.12);
+      content: "";
+    }
+    .folder::after {
+      position: absolute;
+      z-index: -3;
+      top: .8rem;
+      right: .15rem;
+      left: clamp(1.6rem, 6.7vw, 4.8rem);
+      height: calc(100% - 1.1rem);
+      border-radius: 4px;
+      background: #e9dfc9;
+      box-shadow: 0 22px 40px rgba(17,17,17,.13);
+      content: "";
+    }
+    .sheet-stack {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 0 clamp(1.45rem, 6.2vw, 4.35rem);
+      pointer-events: none;
+    }
+    .sheet-stack span {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #e5e1d8;
+      border-radius: 3px;
+      background: #fffefa;
+      box-shadow: 0 7px 16px rgba(17,17,17,.06);
+    }
+    .sheet-stack span:nth-child(1) { transform: translate(-9px, 8px) rotate(-.6deg); }
+    .sheet-stack span:nth-child(2) { transform: translate(-5px, 4px) rotate(-.25deg); }
+    .sheet-stack span:nth-child(3) { transform: translate(-2px, 1px); }
+    #book { position: relative; }
+    .paper {
+      position: relative;
+      min-height: 900px;
+      border: 1px solid #e8e5de;
+      border-radius: 3px;
+      background: var(--paper);
+      box-shadow: 0 14px 30px rgba(17,17,17,.12);
+    }
+    .paper::before {
+      position: absolute;
+      z-index: 4;
+      inset: 0 auto 0 0;
+      width: 18px;
+      background: linear-gradient(90deg, rgba(17,17,17,.15), rgba(17,17,17,.045) 34%, transparent);
+      pointer-events: none;
+      content: "";
+    }
+    .paper-inner {
+      position: relative;
+      display: flex;
+      min-height: inherit;
+      flex-direction: column;
+      padding: clamp(2rem, 6vw, 4.8rem) clamp(1.35rem, 7vw, 6.4rem) clamp(2rem, 5vw, 4rem);
+    }
+    .page-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem;
+      color: var(--muted);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .page-topline span:last-child { color: var(--orange); }
+    .paper h1 {
+      max-width: 740px;
+      margin: clamp(1.6rem, 5vw, 3.2rem) 0 .85rem;
+      font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -.065em;
+      line-height: .98;
+      text-wrap: balance;
+    }
+    .paper h1 .dash { color: var(--orange); }
+    .page-copy {
+      max-width: 680px;
+      margin: 0;
+      color: #33332f;
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+    .reader-notion-link {
+      display: inline-block;
+      margin-top: .35rem;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration-color: var(--orange);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+    .visual {
+      position: relative;
+      display: grid;
+      min-height: 250px;
+      flex: 1;
+      align-content: center;
+      margin: clamp(2rem, 5vw, 3.8rem) 0 0;
+      padding: clamp(1rem, 3vw, 2rem);
+      overflow: hidden;
+      border: 1px solid #e9e4d8;
+      border-radius: 3px;
+      background:
+        radial-gradient(circle at 1px 1px, rgba(17,17,17,.075) 1px, transparent 1.5px),
+        #f7f4ed;
+      background-size: 16px 16px;
+    }
+    .visual-caption {
+      position: absolute;
+      right: 1rem;
+      bottom: .7rem;
+      left: 1rem;
+      color: #737169;
+      font-size: .64rem;
+      letter-spacing: .08em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .account-flow-link {
+      display: block;
+      width: 100%;
+    }
+    .account-flow-image {
+      display: block;
+      width: 100%;
+      max-height: 58vh;
+      margin: 0 auto;
+      object-fit: contain;
+      background: #080808;
+    }
+    .print-stack {
+      position: relative;
+      display: flex;
+      min-height: 250px;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(.5rem, 3vw, 2rem);
+      padding-bottom: 1rem;
+    }
+    .print {
+      position: relative;
+      width: min(46%, 260px);
+      min-height: 190px;
+      padding: 1.1rem;
+      border: 1px solid #dedbd4;
+      background: #fffefa;
+      box-shadow: 0 12px 20px rgba(17,17,17,.13);
+    }
+    .camera-print { transform: rotate(-5deg) translateY(-5px); }
+    .alert-print { transform: rotate(4deg) translateY(8px); }
+    .tape {
+      position: absolute;
+      top: -.6rem;
+      left: 35%;
+      width: 62px;
+      height: 22px;
+      background: rgba(255,216,77,.66);
+      transform: rotate(-4deg);
+    }
+    .camera-lens {
+      display: grid;
+      width: 90px;
+      height: 90px;
+      margin: .25rem auto .6rem;
+      place-items: center;
+      border: 13px solid #deded9;
+      border-radius: 50%;
+      background: radial-gradient(circle, #444 0 22%, #191919 24% 58%, #777 60% 65%, #222 68%);
+      box-shadow: 0 0 0 4px #f4f2eb;
+    }
+    .tiny-label {
+      color: var(--muted);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .chat-brand { color: #25885e; font-size: .66rem; font-weight: 700; }
+    .chat-bubble {
+      margin-top: .75rem;
+      padding: .8rem;
+      border-radius: 12px 12px 12px 3px;
+      background: #e8f4e9;
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+    .example-tag {
+      display: inline-block;
+      margin-top: .75rem;
+      padding: .25rem .5rem;
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .flow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(.35rem, 2vw, 1rem);
+      padding: 1rem 0 1.3rem;
+    }
+    .flow-card {
+      width: min(29%, 195px);
+      min-height: 95px;
+      display: grid;
+      align-content: center;
+      gap: .45rem;
+      padding: .85rem;
+      border: 1.5px solid var(--ink);
+      background: #fffefa;
+      text-align: center;
+      box-shadow: 4px 5px 0 rgba(17,17,17,.08);
+    }
+    .flow-card strong { font-size: clamp(.72rem, 1.6vw, .95rem); }
+    .flow-card small { color: var(--muted); font-size: .68rem; line-height: 1.4; }
+    .flow-arrow { color: var(--orange); font-size: 1.4rem; font-weight: 700; }
+    .flow-card.accent { background: #fff3d3; }
+    .branch-flow {
+      display: grid;
+      grid-template-columns: minmax(100px, 190px) 55px minmax(120px, 240px);
+      justify-content: center;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 0 1.4rem;
+    }
+    .branch-root {
+      padding: 1rem .7rem;
+      border: 1.5px solid var(--ink);
+      background: #fffefa;
+      font-weight: 700;
+      text-align: center;
+    }
+    .branch-lines {
+      display: grid;
+      gap: 1.25rem;
+      color: var(--orange);
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .branch-leaves { display: grid; gap: .7rem; }
+    .branch-leaves div {
+      padding: .7rem;
+      border: 1px solid var(--ink);
+      background: #fffefa;
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+    .branch-leaves strong { display: block; margin-bottom: .15rem; }
+    .step-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(.5rem, 2vw, 1rem);
+      max-width: 700px;
+      width: 100%;
+      margin: 0 auto;
+      padding-bottom: .8rem;
+    }
+    .step-card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      gap: .7rem;
+      padding: .8rem;
+      border: 1px solid #d9d4c8;
+      background: #fffefa;
+      box-shadow: 0 8px 14px rgba(17,17,17,.08);
+    }
+    .step-card:nth-child(2) { transform: translateY(9px); }
+    .step-number {
+      color: var(--orange);
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+    .step-icon {
+      display: grid;
+      min-height: 78px;
+      place-items: center;
+      background: #f3efe5;
+      color: var(--blue);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .step-card strong { font-size: .78rem; line-height: 1.4; }
+    .manual-layout {
+      position: relative;
+      display: flex;
+      min-height: 265px;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(.7rem, 4vw, 3rem);
+      padding: 0 0 1rem;
+    }
+    .mock-panel {
+      width: min(52%, 340px);
+      padding: 1rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: #fffefa;
+      box-shadow: 0 10px 20px rgba(17,17,17,.11);
+    }
+    .mock-panel h3 { margin: 0 0 .65rem; font-size: .84rem; }
+    .mock-field {
+      margin: .55rem 0;
+      padding: .58rem .7rem;
+      border: 1px solid #cbc7bc;
+      color: #62615c;
+      font-size: .7rem;
+    }
+    .mock-field.focus { border: 2px solid var(--orange); color: var(--ink); }
+    .preview {
+      display: grid;
+      min-height: 78px;
+      margin-top: .7rem;
+      place-items: center;
+      background: #24292c;
+      color: #fff;
+      font-size: .66rem;
+      letter-spacing: .06em;
+    }
+    .hand-note {
+      max-width: 115px;
+      color: var(--blue);
+      font: 1.15rem/1 "Caveat Brush", cursive;
+      transform: rotate(-7deg);
+    }
+    .hand-arrow {
+      position: absolute;
+      z-index: 2;
+      top: 24%;
+      left: 31%;
+      width: 39%;
+      height: 50%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .setting-card {
+      width: min(100%, 560px);
+      margin: 0 auto;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1.5px solid var(--ink);
+      background: #fffefa;
+      box-shadow: 7px 8px 0 rgba(17,17,17,.08);
+    }
+    .setting-card h3 { margin: 0 0 1rem; font-size: 1rem; }
+    .setting-row {
+      display: grid;
+      grid-template-columns: minmax(100px, 1fr) minmax(100px, 1.3fr);
+      align-items: center;
+      gap: 1rem;
+      padding: .75rem 0;
+      border-top: 1px solid var(--line);
+      font-size: .78rem;
+    }
+    .choice-pills { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .choice-pills span {
+      padding: .35rem .55rem;
+      border: 1px solid #bdb8ab;
+      border-radius: 99px;
+      color: #55534d;
+      font-size: .65rem;
+    }
+    .choice-pills .selected { border-color: var(--orange); background: #fff1e9; color: var(--ink); }
+    .setting-note {
+      margin: .75rem 0 0;
+      color: var(--blue);
+      font: 1.1rem "Caveat Brush", cursive;
+      text-align: right;
+      transform: rotate(-2deg);
+    }
+    .device-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .75rem;
+      max-width: 690px;
+      margin: 0 auto;
+    }
+    .device-card {
+      padding: .9rem;
+      border: 1px solid #d9d4c8;
+      background: #fffefa;
+    }
+    .device-card h3 { margin: 0 0 .8rem; font-size: .82rem; }
+    .toggle-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .35rem;
+      padding: .55rem 0;
+      border-top: 1px solid var(--line);
+      font-size: .68rem;
+    }
+    .toggle {
+      width: 29px;
+      height: 16px;
+      flex: 0 0 auto;
+      border-radius: 99px;
+      background: #d8d4c9;
+    }
+    .toggle::after {
+      display: block;
+      width: 12px;
+      height: 12px;
+      margin: 2px;
+      border-radius: 50%;
+      background: white;
+      content: "";
+    }
+    .pairing {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .pair-path {
+      display: grid;
+      gap: .65rem;
+      padding: 1rem;
+      border: 1px solid #d9d4c8;
+      background: #fffefa;
+    }
+    .pair-path h3 { margin: 0; font-size: .88rem; }
+    .pair-step {
+      padding: .65rem;
+      background: #f5f1e8;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+    .pair-path .flow-arrow { text-align: center; }
+    .ticket-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(.5rem, 3vw, 1.4rem);
+      max-width: 650px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .ticket-card {
+      min-height: 130px;
+      display: grid;
+      align-content: center;
+      gap: .5rem;
+      padding: 1rem;
+      border: 1.5px solid var(--ink);
+      background: #fffefa;
+      text-align: center;
+    }
+    .ticket-card strong { font-size: .85rem; }
+    .ticket-card small { color: var(--muted); font-size: .7rem; line-height: 1.45; }
+    .paper-underlay { position: relative; z-index: 1; }
+    .page-turn {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      overflow: visible;
+      perspective: 1500px;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .turn-front {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+    }
+    .turn-front .paper { min-height: 100%; }
+    .curl-underface {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .curl-back { fill: url("#paper-back"); }
+    .curl-shadow {
+      fill: none;
+      stroke: rgba(17,17,17,.25);
+      stroke-width: 34;
+      stroke-linecap: round;
+      filter: url("#fold-blur");
+    }
+    .curl-highlight {
+      fill: none;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 4;
+      stroke-linecap: round;
+      filter: url("#highlight-blur");
+    }
+    .corner-hit {
+      position: absolute;
+      z-index: 5;
+      bottom: 0;
+      width: clamp(56px, 7vw, 76px);
+      height: clamp(56px, 7vw, 76px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: transparent;
+      touch-action: none;
+      cursor: grab;
+    }
+    .corner-hit:active { cursor: grabbing; }
+    .corner-hit::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #fffefa 42%, #e6dece 45%, #d2c8b4);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      content: "";
+      opacity: .58;
+      transition: width .18s ease, height .18s ease, opacity .18s ease;
+    }
+    .corner-hit:hover::after { width: 48px; height: 48px; opacity: .9; }
+    .corner-hit.next { right: 0; }
+    .corner-hit.previous { left: 0; }
+    .corner-hit.previous::after { right: auto; left: 0; transform: scaleX(-1); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem clamp(0rem, 1vw, .5rem) 0;
+    }
+    .controls button {
+      min-width: 108px;
+      min-height: 48px;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      background: #fffefa;
+      color: var(--ink);
+      font: 700 .85rem "Space Grotesk", sans-serif;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .controls button:not(:disabled):hover { background: var(--yellow); transform: translateY(-2px); }
+    .controls button:disabled { border-color: #cfcdc6; color: #89877f; cursor: not-allowed; }
+    .controls .previous { justify-self: start; }
+    .controls .next { justify-self: end; }
+    .page-count {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .reader-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .72rem;
+    }
+    .reader-footer a { color: var(--ink); font-weight: 700; }
+    @media (max-width: 700px) {
+      body { background-size: 72px 72px; }
+      .site-header { padding-top: .8rem; padding-bottom: .8rem; }
+      .reader { padding: .7rem .75rem 2rem; }
+      .reader-intro { margin-bottom: 1rem; }
+      .reader-note { font-size: 1rem; }
+      .folder { padding-left: 1rem; }
+      .folder::before { width: 1.8rem; }
+      .folder::after { left: 1.3rem; }
+      .sheet-stack { left: 1.25rem; }
+      .paper { min-height: 0; }
+      .paper-inner { min-height: 0; padding: 2rem 1.2rem 2.5rem; }
+      .paper h1 { margin-top: 2rem; font-size: clamp(2rem, 8vw, 3.4rem); }
+      .page-copy { font-size: 1rem; }
+      .visual { min-height: 230px; margin-top: 2rem; padding: .85rem; }
+      .print { min-height: 170px; padding: .75rem; }
+      .camera-lens { width: 72px; height: 72px; border-width: 10px; }
+      .branch-flow { grid-template-columns: minmax(82px, 1fr) 32px minmax(115px, 1.4fr); gap: .35rem; }
+      .branch-root { padding: .75rem .4rem; font-size: .75rem; }
+      .branch-leaves div { padding: .6rem; font-size: .7rem; }
+      .step-card { min-height: 175px; padding: .55rem; }
+      .step-icon { min-height: 65px; }
+      .manual-layout { min-height: 245px; gap: .45rem; }
+      .mock-panel { width: 67%; padding: .7rem; }
+      .hand-note { max-width: 76px; font-size: 1rem; }
+      .hand-arrow { left: 17%; width: 53%; }
+      .device-controls { gap: .35rem; }
+      .device-card { padding: .55rem; }
+      .device-card h3 { font-size: .72rem; }
+      .toggle-line { align-items: flex-start; font-size: .62rem; }
+      .pairing { gap: .5rem; }
+      .pair-path { padding: .7rem; }
+      .controls { gap: .3rem; padding-top: 1rem; }
+      .controls button { min-width: 92px; min-height: 48px; padding: .6rem .75rem; }
+      .page-count { font-size: .68rem; }
+    }
+    @media (max-width: 390px) {
+      .wordmark { font-size: 1.3rem; }
+      .back-link { font-size: .78rem; }
+      .reader-note { display: none; }
+      .paper-inner { padding-right: 1rem; padding-left: 1rem; }
+      .print-stack { gap: .35rem; }
+      .print { width: 49%; padding: .55rem; }
+      .chat-bubble { padding: .6rem; font-size: .7rem; }
+      .controls button { min-width: 82px; font-size: .76rem; }
+      .reader-footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Ratna Rajput</a>
+    <a class="back-link" href="what-i-do.html#arjun">← Back to What I Do</a>
+  </header>
+
+  <main class="reader">
+    <div class="reader-intro">
+      <p class="reader-label">A product design case study</p>
+      <p class="reader-note">a folder of decisions, not just screens</p>
+    </div>
+    <section class="folder" aria-label="EVIRA case study folder">
+      <div class="sheet-stack" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div id="book"></div>
+    </section>
+    <nav class="controls" aria-label="Case study pages">
+      <button class="previous" id="previous" type="button">← Previous</button>
+      <span class="page-count" id="page-count" aria-live="polite">Page 1 of 6</span>
+      <button class="next" id="next" type="button">Next →</button>
+    </nav>
+    <footer class="reader-footer">
+      <span>EVIRA</span>
+      <a href="what-i-do.html#arjun">Back to What I Do ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    const pages = [
+      {
+        section: "01 / Sign in",
+        title: "Removed the choice between “Log in” and “Sign up”",
+        copy: "<strong>The Problem</strong><br>My first design asked users whether they had an account. I realized the app could already answer that question once they verified their phone number.<br><br><strong>My Decision</strong><br>I gave everyone the same first step. After phone verification, only new users were asked for their name and email.<br><br><strong>The Outcome</strong><br>Returning users could sign in without choosing a path or entering their details again.",
+        visual: `<a class="account-flow-link" href="evira-login-choice.png" target="_blank" rel="noopener" aria-label="Open the account-flow comparison image at full size"><img class="account-flow-image" src="evira-login-choice.png" alt="MVP sign-in and sign-up screens compared with the final phone-verification flow, returning-user login, and new-user details"></a>`
+      },
+      {
+        section: "02 / Camera discovery",
+        title: "Gave users a way to connect a camera the app couldn’t find",
+        copy: "<strong>The Problem</strong><br>Setup asked users to pick a camera from a list. I noticed a dead end. What if their camera never appeared?<br><br><strong>My Decision</strong><br>I worked with the developers on a manual option. Users could enter the camera’s stream address, check the live preview, and correct the address before connecting.<br><br><strong>The Outcome</strong><br>Users could confirm they had the right camera and connect it even when automatic discovery missed it.",
+        visual: `<div class="manual-layout" role="img" aria-label="Illustrative manual camera setup showing the camera address field and a feed preview before connecting">
+          <div class="mock-panel"><h3>Find your camera</h3><div class="mock-field">Automatic search · no camera found</div><div class="mock-field focus">Camera address</div><div class="preview">FEED PREVIEW</div></div>
+          <p class="hand-note">check the feed before connecting</p>
+          <svg class="hand-arrow" viewBox="0 0 300 160" aria-hidden="true"><path d="M288 12 C230 15 200 55 150 66 S125 90 105 122" fill="none" stroke="#2440b8" stroke-width="3" stroke-linecap="round"/><path d="M105 122 l2 -20 M105 122 l20 -3" fill="none" stroke="#2440b8" stroke-width="3" stroke-linecap="round"/></svg>
+        </div><span class="visual-caption">Flow sketch · manual address + preview</span>`
+      },
+      {
+        section: "03 / Setup",
+        title: "Brought the installer’s first steps into the app",
+        copy: "<strong>The Problem</strong><br>Our team initially visited customers to install EVIRA. Someone setting it up alone needed to know how to connect the hardware and why their phone and EVIRA had to be on the same network.<br><br><strong>My Decision</strong><br>I designed a visual walkthrough that showed the physical connections and the network requirement before asking users to find their device.<br><br><strong>The Outcome</strong><br>Users had instructions in the app from plugging in EVIRA through finding and naming it.",
+        visual: `<div class="step-row" role="img" aria-label="Three setup steps: connect the hardware, join the same network, and find EVIRA">
+          <div class="step-card"><span class="step-number">STEP 01</span><div class="step-icon" aria-hidden="true">⌁</div><strong>Connect the EVIRA hardware</strong></div>
+          <div class="step-card"><span class="step-number">STEP 02</span><div class="step-icon" aria-hidden="true">⌁ &nbsp; = &nbsp; ⌁</div><strong>Put phone and EVIRA on the same network</strong></div>
+          <div class="step-card"><span class="step-number">STEP 03</span><div class="step-icon" aria-hidden="true">⌕</div><strong>Find the device</strong></div>
+        </div><span class="visual-caption">Flow sketch · setup sequence, not product screenshots</span>`
+      },
+      {
+        section: "04 / Configuration",
+        title: "Put “What should this camera detect?” first",
+        copy: "<strong>The Problem</strong><br>Early versions of EVIRA applied detections automatically. As the hardware gained more options, the setup still gave users no way to choose what each camera should watch for.<br><br><strong>My Decision</strong><br>I worked with the team to put detection type first. I also added a short explanation beside sensitivity so users could understand how that setting affects alerts.<br><br><strong>The Outcome</strong><br>Users could choose what to detect before deciding how easily it should trigger an alert.",
+        visual: `<div class="setting-card" role="img" aria-label="Configuration sketch showing detection type before sensitivity, timing, and alert settings">
+          <h3>Camera configuration</h3>
+          <div class="setting-row"><strong>Detection type</strong><div class="choice-pills"><span class="selected">Choose a type</span><span>Other types</span></div></div>
+          <div class="setting-row"><strong>Sensitivity</strong><div class="choice-pills"><span>Adjust</span></div></div>
+          <div class="setting-row"><strong>Timing</strong><div class="choice-pills"><span>Set timing</span></div></div>
+          <div class="setting-row"><strong>Alerts</strong><div class="choice-pills"><span>Review options</span></div></div>
+          <p class="setting-note">make the first choice early →</p>
+        </div><span class="visual-caption">Configuration sketch · labels show relationships, not final UI</span>`
+      },
+      {
+        section: "05 / Dashboard",
+        title: "Reworked the dashboard after my first redesign felt too empty",
+        copy: "<strong>The Problem</strong><br>I removed an optional alert-count graph, but the founder and developers felt my revised dashboard was too empty. I had worked out what to remove before deciding what people needed to do there.<br><br><strong>My Decision</strong><br>I proposed an SOS button. The team declined the standalone idea, so we carried the siren into a set of quick controls and added a device selector for people managing more than one EVIRA.<br><br><strong>The Outcome</strong><br>Users could choose a device and manage its WhatsApp alerts, app notifications, and siren from the dashboard.",
+        visual: `<div class="device-controls" role="img" aria-label="Illustrative device-specific controls for WhatsApp alerts, app notifications, and the siren">
+          <div class="device-card"><h3>EVIRA · Lobby</h3><div class="toggle-line">WhatsApp alerts <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">App notifications <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">Siren <span class="toggle" aria-hidden="true"></span></div></div>
+          <div class="device-card"><h3>EVIRA · Entry</h3><div class="toggle-line">WhatsApp alerts <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">App notifications <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">Siren <span class="toggle" aria-hidden="true"></span></div></div>
+          <div class="device-card"><h3>EVIRA · Store</h3><div class="toggle-line">WhatsApp alerts <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">App notifications <span class="toggle" aria-hidden="true"></span></div><div class="toggle-line">Siren <span class="toggle" aria-hidden="true"></span></div></div>
+        </div><span class="visual-caption">Flow sketch · per-device controls, not product UI</span>`
+      },
+      {
+        section: "06 / Support",
+        title: "Proposed voice complaints before thinking through the review process",
+        copy: "<strong>The Problem</strong><br>I suggested voice complaints for people who found typing difficult. I had thought about the person recording the issue, but overlooked who would listen to each recording and how our three-person development team would handle it.<br><br><strong>My Decision</strong><br>When the team declined the idea, I asked the developers to walk me through what would happen after submission. I learned to consider the work a feature creates for the person receiving the request.<br><br><strong>The Outcome</strong><br>Voice complaints didn’t ship. The final flow let users report an issue in writing, attach photos, and track the ticket through resolution.<br><br><strong>Want to see the early designs, the ideas that didn’t ship, and how I arrived at the final flows?</strong><br><a class='reader-notion-link' href='https://app.notion.com/p/EVIRA-AI-Security-Safety-40f889dc6d3680c5b998fce697067542?source=copy_link' target='_blank' rel='noopener noreferrer'>Read the full story on Notion ↗</a>",
+        visual: `<div class="ticket-flow" role="img" aria-label="A proposed voice complaint path was not shipped; the final support flow uses written tickets with optional images">
+          <div class="ticket-card"><strong>My proposal</strong><small>Voice complaint<br>Review recordings + team capacity</small></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="ticket-card"><strong>What shipped</strong><small>Written support ticket<br>Images optional</small></div>
+        </div><span class="visual-caption">Flow sketch · proposal and final support direction</span>`
+      }
+    ];
+
+    const book = document.getElementById("book");
+    const pageCount = document.getElementById("page-count");
+    const previousButton = document.getElementById("previous");
+    const nextButton = document.getElementById("next");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const TURN_DURATION = 750;
+    const DRAG_THRESHOLD = 0.55;
+    let currentPage = 0;
+    let isTurning = null;
+    let dragState = null;
+    let turnFrame = 0;
+
+    function renderPage(page, extraClass) {
+      const ariaHidden = extraClass === "paper-underlay" ? ' aria-hidden="true"' : "";
+      return `<article class="paper ${extraClass || ""}"${ariaHidden}><div class="paper-inner">
+        <div class="page-topline"><span>EVIRA</span><span>${page.section}</span></div>
+        <h1>${page.title.replace(" — ", ' <span class="dash">—</span> ')}</h1>
+        <p class="page-copy">${page.copy}</p>
+        <figure class="visual">${page.visual}</figure>
+      </div></article>`;
+    }
+
+    function renderCorner(direction) {
+      const isNext = direction === "next";
+      if ((isNext && currentPage === pages.length - 1) || (!isNext && currentPage === 0)) return "";
+      const label = isNext ? "Turn to the next page from its bottom-right corner" : "Turn back from the bottom-left corner";
+      return `<button class="corner-hit ${isNext ? "next" : "previous"}" type="button" data-direction="${direction}" aria-label="${label}"><span class="visually-hidden">${label}</span></button>`;
+    }
+
+    function updateControls() {
+      previousButton.disabled = Boolean(isTurning) || currentPage === 0;
+      nextButton.disabled = Boolean(isTurning) || currentPage === pages.length - 1;
+      pageCount.textContent = `Page ${currentPage + 1} of ${pages.length}`;
+    }
+
+    function renderBook() {
+      book.style.height = "";
+      const current = pages[currentPage];
+      let markup;
+      if (isTurning) {
+        markup = `${renderPage(pages[isTurning.target], "paper-underlay")}
+          <div class="page-turn" id="page-turn" aria-hidden="true">
+            <div class="turn-front" id="turn-front">${renderPage(current, "")}</div>
+            <svg class="curl-underface" id="curl-underface" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="paper-back" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fffefa"/>
+                  <stop offset=".55" stop-color="#f4efe2"/>
+                  <stop offset="1" stop-color="#e7deca"/>
+                </linearGradient>
+                <filter id="fold-blur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="13"/>
+                </filter>
+                <filter id="highlight-blur" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="1.5"/>
+                </filter>
+              </defs>
+              <path class="curl-back" id="curl-back"/>
+              <path class="curl-shadow" id="curl-shadow"/>
+              <path class="curl-highlight" id="curl-highlight"/>
+            </svg>
+          </div>`;
+      } else {
+        markup = renderPage(current, "");
+      }
+
+      if (!isTurning) {
+        markup += renderCorner("previous") + renderCorner("next");
+      }
+      book.innerHTML = markup;
+      if (isTurning) {
+        const underlay = book.querySelector(".paper-underlay");
+        const front = book.querySelector(".turn-front .paper");
+        book.style.height = `${Math.max(underlay.getBoundingClientRect().height, front.getBoundingClientRect().height)}px`;
+        updateCurl(isTurning.progress, 1);
+      }
+      updateControls();
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function formatPoint(point) {
+      return `${point[0].toFixed(2)},${point[1].toFixed(2)}`;
+    }
+
+    function quadratic(start, control, end, amount) {
+      const inverse = 1 - amount;
+      return [
+        inverse * inverse * start[0] + 2 * inverse * amount * control[0] + amount * amount * end[0],
+        inverse * inverse * start[1] + 2 * inverse * amount * control[1] + amount * amount * end[1]
+      ];
+    }
+
+    function polygonPoints(points) {
+      return `polygon(${points.map(point => `${(point[0] / 10).toFixed(2)}% ${(point[1] / 10).toFixed(2)}%`).join(", ")})`;
+    }
+
+    function updateCurl(progress, opacity) {
+      if (!isTurning) return;
+      const p = clamp(progress, 0, 2);
+      const front = document.getElementById("turn-front");
+      const back = document.getElementById("curl-back");
+      const shadow = document.getElementById("curl-shadow");
+      const highlight = document.getElementById("curl-highlight");
+      const underface = document.getElementById("curl-underface");
+      const forward = isTurning.direction === "next";
+      let start;
+      let control;
+      let end;
+      let frontPoints;
+      let backPath;
+      let curve = [];
+
+      if (p >= 1.97) {
+        front.style.clipPath = "polygon(0 0, 0 0, 0 0)";
+        backPath = "";
+        start = null;
+      } else if (forward) {
+        start = [1000, 1000 * (1 - p)];
+        end = [1000 * (1 - p), 1000];
+        control = [1000 * (1 - .65 * p), 1000 * (1 - .65 * p)];
+        for (let i = 0; i <= 20; i++) curve.push(quadratic(start, control, end, i / 20));
+        frontPoints = [[0, 0], [1000, 0], start, ...curve.slice(1), end, [0, 1000]];
+        front.style.clipPath = polygonPoints(frontPoints);
+      } else {
+        start = [0, 1000 * (1 - p)];
+        end = [1000 * p, 1000];
+        control = [1000 * (.65 * p), 1000 * (1 - .65 * p)];
+        for (let i = 0; i <= 20; i++) curve.push(quadratic(end, control, start, i / 20));
+        frontPoints = [[0, 0], [1000, 0], [1000, 1000], end, ...curve.slice(1), start];
+        front.style.clipPath = polygonPoints(frontPoints);
+      }
+
+      if (start) {
+        const curlWidth = Math.min(190, 100 * p + 12 * Math.max(0, 1 - p / .3));
+        const offset = forward ? [curlWidth, curlWidth] : [-curlWidth, curlWidth];
+        const liftedEdge = curve.slice().reverse().map(point => [point[0] + offset[0], point[1] + offset[1]]);
+        backPath = `M${curve.map(formatPoint).join(" L")} L${liftedEdge.map(formatPoint).join(" L")} Z`;
+      }
+
+      back.setAttribute("d", backPath);
+      if (start) {
+        const fold = forward
+          ? `M${formatPoint(start)} Q${formatPoint(control)} ${formatPoint(end)}`
+          : `M${formatPoint(end)} Q${formatPoint(control)} ${formatPoint(start)}`;
+        shadow.setAttribute("d", fold);
+        highlight.setAttribute("d", fold);
+      } else {
+        shadow.setAttribute("d", "");
+        highlight.setAttribute("d", "");
+      }
+      underface.style.opacity = opacity;
+      underface.style.transformOrigin = `${forward ? "100%" : "0%"} 100%`;
+      const lift = Math.max(0, 14 * (1 - p / .3)) * opacity;
+      underface.style.transform = `translateZ(${lift}px) rotateX(${-lift * .18}deg) rotateY(${forward ? lift * .16 : -lift * .16}deg)`;
+      isTurning.progress = p;
+    }
+
+    function finishTurn(turnState) {
+      if (isTurning !== turnState) return;
+      currentPage = turnState.target;
+      isTurning = null;
+      turnFrame = 0;
+      renderBook();
+    }
+
+    function animateToPage(startProgress, duration) {
+      const turnState = isTurning;
+      const startedAt = performance.now();
+      const preserveLift = startProgress <= .08;
+
+      function frame(now) {
+        if (isTurning !== turnState) return;
+        const elapsed = now - startedAt;
+        const t = clamp(elapsed / duration, 0, 1);
+        let progress;
+        let opacity = 1;
+
+        if (preserveLift && t < .2) {
+          const eased = 1 - Math.pow(1 - t / .2, 3);
+          progress = startProgress + (.08 - startProgress) * eased;
+        } else if (t < .82) {
+          const firstProgress = preserveLift ? .08 : startProgress;
+          const firstTime = preserveLift ? .2 : 0;
+          const eased = (t - firstTime) / (.82 - firstTime);
+          const smooth = eased * eased * (3 - 2 * eased);
+          progress = firstProgress + (2 - firstProgress) * smooth;
+        } else {
+          progress = 2;
+          const settle = (t - .82) / .18;
+          opacity = 1 - settle * settle * (3 - 2 * settle);
+        }
+
+        updateCurl(progress, opacity);
+        if (t < 1) {
+          turnFrame = requestAnimationFrame(frame);
+        } else {
+          finishTurn(turnState);
+        }
+      }
+
+      turnFrame = requestAnimationFrame(frame);
+    }
+
+    function settleBack(progress) {
+      const turnState = isTurning;
+      const startedAt = performance.now();
+      const duration = Math.max(160, 240 + progress * 100);
+
+      function frame(now) {
+        if (isTurning !== turnState) return;
+        const t = clamp((now - startedAt) / duration, 0, 1);
+        const eased = t * t * (3 - 2 * t);
+        updateCurl(progress * (1 - eased), 1);
+        if (t < 1) {
+          turnFrame = requestAnimationFrame(frame);
+        } else {
+          isTurning = null;
+          turnFrame = 0;
+          renderBook();
+        }
+      }
+
+      turnFrame = requestAnimationFrame(frame);
+    }
+
+    function turn(direction) {
+      if (isTurning) return;
+      const target = currentPage + (direction === "next" ? 1 : -1);
+      if (target < 0 || target >= pages.length) return;
+      if (reducedMotion.matches) {
+        currentPage = target;
+        renderBook();
+        return;
+      }
+
+      isTurning = { direction, target, progress: 0 };
+      renderBook();
+      animateToPage(0, TURN_DURATION);
+    }
+
+    function beginCornerDrag(direction, event) {
+      if (event.button !== 0 || isTurning || dragState) return;
+      const target = currentPage + (direction === "next" ? 1 : -1);
+      if (target < 0 || target >= pages.length) return;
+      const bounds = book.getBoundingClientRect();
+      const drag = {
+        direction,
+        target,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        width: bounds.width,
+        height: bounds.height,
+        progress: .035,
+        moved: false,
+        reduced: reducedMotion.matches
+      };
+      dragState = drag;
+      if (!drag.reduced) {
+        event.preventDefault();
+        isTurning = { direction, target, progress: drag.progress };
+        renderBook();
+        updateCurl(drag.progress, 1);
+      }
+      book.setPointerCapture(event.pointerId);
+    }
+
+    function moveCornerDrag(event) {
+      if (!dragState || dragState.pointerId !== event.pointerId) return;
+      const horizontal = dragState.direction === "next"
+        ? dragState.startX - event.clientX
+        : event.clientX - dragState.startX;
+      const upward = dragState.startY - event.clientY;
+      if (Math.abs(horizontal) + Math.abs(upward) > 8) dragState.moved = true;
+      dragState.progress = clamp(.035 + (horizontal / dragState.width + upward / dragState.height) * 1.2, 0, 2);
+      if (!dragState.reduced) updateCurl(dragState.progress, 1);
+    }
+
+    function endCornerDrag(event, cancelled) {
+      if (!dragState || dragState.pointerId !== event.pointerId) return;
+      const drag = dragState;
+      dragState = null;
+      if (book.hasPointerCapture(event.pointerId)) book.releasePointerCapture(event.pointerId);
+
+      if (drag.reduced) {
+        if (!cancelled && (!drag.moved || drag.progress >= DRAG_THRESHOLD)) turn(drag.direction);
+        return;
+      }
+
+      if (cancelled) {
+        settleBack(drag.progress);
+      } else if (!drag.moved) {
+        const duration = Math.max(320, TURN_DURATION * (1 - drag.progress / 2));
+        animateToPage(drag.progress, duration);
+      } else if (drag.progress >= DRAG_THRESHOLD) {
+        const duration = Math.max(220, TURN_DURATION * (1 - drag.progress / 2));
+        animateToPage(drag.progress, duration);
+      } else {
+        settleBack(drag.progress);
+      }
+    }
+
+    previousButton.addEventListener("click", () => turn("previous"));
+    nextButton.addEventListener("click", () => turn("next"));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        turn("next");
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        turn("previous");
+      }
+    });
+
+    book.addEventListener("pointerdown", (event) => {
+      const corner = event.target instanceof Element ? event.target.closest(".corner-hit") : null;
+      if (corner) beginCornerDrag(corner.dataset.direction, event);
+    });
+    book.addEventListener("pointermove", moveCornerDrag);
+    book.addEventListener("pointerup", event => endCornerDrag(event, false));
+    book.addEventListener("pointercancel", event => endCornerDrag(event, true));
+    book.addEventListener("click", (event) => {
+      const corner = event.target instanceof Element ? event.target.closest(".corner-hit") : null;
+      if (corner && event.detail === 0) turn(corner.dataset.direction);
+    });
+
+    renderBook();
+  </script>
+</body>
+</html>

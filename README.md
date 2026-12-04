@@ -1,12 +1,13 @@
 # Ratna Rajput — Portfolio
 
-Static site. Four pages, no build step, no framework to install.
+Static site. Four portfolio pages plus a dedicated EVIRA reader; no build step or framework to install.
 
 ```
 index.html        Start page
 who-i-am.html     Who I Am
 what-i-do.html    What I Do (case studies)
 hire-me.html      Hire Me
+evira.html        EVIRA interactive case-study reader
 assets/           fonts, images, video, and the JS runtime
 .nojekyll         tells GitHub Pages to serve files as-is
 ```
