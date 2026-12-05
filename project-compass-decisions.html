@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project Compass key product design decisions by Ratna Rajput.">
+  <title>Project Compass · Key Decisions — Ratna Rajput</title>
+  <style>
+    @font-face {
+      font-family: "Caveat Brush";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("db29dca26092755d.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Space Grotesk";
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("c0781ea2f2901382.woff2") format("woff2");
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fbfbfa; color: #111; font-family: "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    body::before { position: fixed; inset: 0; z-index: 0; background-image: linear-gradient(#e6e6e3 1px, transparent 1px), linear-gradient(90deg, #e6e6e3 1px, transparent 1px); background-size: 96px 96px; opacity: .35; pointer-events: none; content: ""; }
+    a { color: #111; text-decoration: none; }
+    a:hover { color: #d4491f; }
+    .site-header, main { position: relative; z-index: 1; }
+    .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; padding: 1.1rem clamp(1.25rem, 4vw, 3rem); }
+    .brand { display: inline-block; font-family: "Caveat Brush", cursive; font-size: 1.6rem; }
+    .site-nav { display: flex; gap: clamp(1rem, 3vw, 2.6rem); flex-wrap: wrap; }
+    .site-nav a { font-size: 1rem; font-weight: 700; }
+    main { width: min(100% - 2.5rem, 900px); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 0 4rem; }
+    .eyebrow { margin: 0; color: #6b6b66; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: .6rem 0 0; font-size: clamp(2.4rem, 7vw, 4.4rem); letter-spacing: -.06em; line-height: .98; }
+    .intro { max-width: 46rem; margin: 1rem 0 0; color: #33332f; font-size: 1.02rem; line-height: 1.65; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: .4rem .7rem; margin: 1rem 0 0; color: #565650; font-size: .85rem; }
+    .decision-card { margin-top: clamp(2rem, 5vw, 3rem); padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #e6e3dc; border-radius: 10px; background: #fffefa; box-shadow: 0 6px 16px rgba(17, 17, 17, .07); }
+    .decision-number { margin: 0; color: #d4491f; font-family: monospace; font-size: .8rem; font-weight: 700; letter-spacing: .1em; }
+    h2 { margin: .5rem 0 0; font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.04em; line-height: 1.15; }
+    .decision-short { margin: .6rem 0 1.3rem; color: #4f4f49; font-size: .95rem; line-height: 1.55; }
+    .decision-card h3 { margin: 1.2rem 0 .25rem; font-size: .82rem; }
+    .decision-card h3:first-of-type { margin-top: 0; }
+    .decision-card p { margin: 0; color: #33332f; font-size: .94rem; line-height: 1.65; }
+    figure { margin: 1.1rem 0 1.25rem; }
+    .image-open { display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 10px; background: transparent; cursor: zoom-in; }
+    .image-open img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .image-open:focus-visible { outline: 3px solid #d4491f; outline-offset: 4px; }
+    figcaption { margin-top: .55rem; color: #565650; font-size: .85rem; line-height: 1.5; }
+    .project-note { margin: 1.5rem 0 0; color: #565650; font-size: .9rem; line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+    .action { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: .8rem 1rem; border: 1.5px solid #1c2f52; border-radius: 999px; background: #1c2f52; color: #fff; font-size: .9rem; font-weight: 700; }
+    .action.secondary { background: transparent; color: #1c2f52; }
+    .back-link { display: inline-block; margin-top: 1.5rem; color: #2440b8; font-size: .9rem; font-weight: 700; }
+    .lightbox[hidden] { display: none; }
+    .lightbox { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem); background: rgba(17, 17, 17, .92); }
+    .lightbox img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 4rem); object-fit: contain; border-radius: 10px; }
+    .lightbox-close { position: absolute; top: 1rem; right: 1rem; width: 3rem; height: 3rem; border: 1px solid #fff; border-radius: 50%; background: #111; color: #fff; font-size: 1.8rem; cursor: pointer; }
+    .lightbox-close:focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .site-nav { width: 100%; justify-content: space-between; }
+      .site-nav a { font-size: .92rem; }
+      main { width: min(100% - 2rem, 900px); }
+      .actions { align-items: stretch; flex-direction: column; }
+      .action { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Ratna Rajput</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="who-i-am.html">Who I AM?</a>
+      <a href="what-i-do.html">What I Do?</a>
+      <a href="hire-me.html">Hire ME!</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">Project Compass · Key decisions</p>
+    <h1>Designing for people who need a clear next step</h1>
+    <p class="intro">A platform helping recently laid-off people in the US find assistance programs, jobs and support.</p>
+    <div class="project-meta"><span>UI/UX Designer</span><span>Web &amp; Mobile</span><span>Ongoing</span></div>
+
+    <article class="decision-card">
+      <p class="decision-number">KEY DECISION 01</p>
+      <h2>Put recommendations ahead of the chatbot</h2>
+      <p class="decision-short">A chatbot-first dashboard made users know what to ask.</p>
+      <h3>The Problem</h3>
+      <p>The dashboard centred on an AI chatbot, and first-time users saw a search history section with nothing in it.</p>
+      <h3>My Decision</h3>
+      <p>Made personalised program recommendations the main focus after profile setup, moved the chatbot to a supporting role, removed history for new users and added “Browse by Need”.</p>
+      <figure>
+        <button class="image-open" type="button" aria-label="Open dashboard comparison image full size">
+          <img src="images/compass-dashboard-before-after.png" alt="Before and after of a mobile dashboard: the old version opens with an AI chat box, the new version opens with three recommended programs, a smaller AI chat entry and a Browse by need section." width="2400" height="1500" loading="lazy" decoding="async">
+        </button>
+        <figcaption>Before → after: recommendations moved ahead of the chatbot.</figcaption>
+      </figure>
+      <h3>The Outcome</h3>
+      <p>Users see relevant help right after setup. Ongoing project, not yet measured.</p>
+    </article>
+
+    <article class="decision-card">
+      <p class="decision-number">KEY DECISION 02</p>
+      <h2>Pushed back on one-tap login</h2>
+      <p class="decision-short">The founder wanted OTP or Google sign-in, but these users value control over their data.</p>
+      <h3>The Problem</h3>
+      <p>The fastest login options didn’t fit users who are careful about sharing personal information.</p>
+      <h3>My Decision</h3>
+      <p>Recommended traditional email and password signup so users choose what they share.</p>
+      <figure>
+        <button class="image-open" type="button" aria-label="Open login comparison image full size">
+          <img src="images/compass-login.png" alt="Comparison of two login approaches: a greyed-out phone OTP and Google sign-in concept, next to the chosen email and password signup screen with account type selection." width="2400" height="1500" loading="lazy" decoding="async">
+        </button>
+        <figcaption>The suggested quick login (concept) vs. the email signup I recommended.</figcaption>
+      </figure>
+      <h3>The Outcome</h3>
+      <p>The client agreed in the first MVP review, and email signup became the approach.</p>
+    </article>
+
+    <article class="decision-card">
+      <p class="decision-number">KEY DECISION 03</p>
+      <h2>Designed two directions to set the tone early</h2>
+      <p class="decision-short">Official and trustworthy, or warm and supportive?</p>
+      <h3>The Problem</h3>
+      <p>Users had just lost their jobs. The product had to feel trustworthy without feeling cold or overwhelming.</p>
+      <h3>My Decision</h3>
+      <p>Designed the same 9 screens in two directions (official vs warm), shipped both in one week, and recommended the warm direction for people under stress.</p>
+      <figure>
+        <button class="image-open" type="button" aria-label="Open design directions image full size">
+          <img src="images/compass-directions.png" alt="The same welcome screen in two design directions: an official blue version and a warm teal version, with the teal version marked as chosen." width="2400" height="1500" loading="lazy" decoding="async">
+        </button>
+        <figcaption>Two directions, same screen. Direction B was chosen.</figcaption>
+      </figure>
+      <h3>The Outcome</h3>
+      <p>The client chose the same direction, so the style was agreed in the first phase.</p>
+    </article>
+
+    <p class="project-note">Details and real screens are under NDA. Full case study available on request.</p>
+    <p class="project-note">This project is under NDA. I'm happy to walk you through the real screens and decisions on a call.</p>
+    <div class="actions">
+      <a class="action secondary" href="hire-me.html#resume">Want the full story? Let's talk</a>
+    </div>
+    <a class="back-link" href="what-i-do.html#nda">← Back to What I Do</a>
+  </main>
+
+  <div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Full-size case study image" hidden>
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <img alt="">
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("image-lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector(".lightbox-close");
+    let activeTrigger = null;
+    let previousOverflow = "";
+
+    document.querySelectorAll(".image-open").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        activeTrigger = button;
+        previousOverflow = document.body.style.overflow;
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+      });
+    });
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      lightboxImage.removeAttribute("src");
+      lightboxImage.alt = "";
+      document.body.style.overflow = previousOverflow;
+      activeTrigger.focus();
+      activeTrigger = null;
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html><head><script src="aa77ae4c49f525bc.js"></script>
 <script src="feb8ddc9d0566a4f.js"></script>
 <script>
-window.__DC_SRC = "\nconst KEYS = ['a', 'b', 'c', 'd'];\n\nclass Component extends DCLogic {\n  state = { seen: {}, copied: null };\n  rs = KEYS.map(() => React.createRef());\n\n  componentDidMount() {\n    this.lt = setTimeout(() => this.setState({ loaded: true }), 60);\n    if (!('IntersectionObserver' in window)) return this.setState({ seen: { a: 1, b: 1, c: 1, d: 1 } });\n    this.io = new IntersectionObserver((es) => es.forEach(e => {\n      if (e.isIntersecting) {\n        const k = e.target.getAttribute('data-k');\n        this.setState(s => ({ seen: { ...s.seen, [k]: 1 } }));\n        this.io.unobserve(e.target);\n      }\n    }), { threshold: 0.08 });\n    this.rs.forEach((r, i) => { if (r.current) { r.current.setAttribute('data-k', KEYS[i]); this.io.observe(r.current); } });\n  }\n  componentWillUnmount() { this.io && this.io.disconnect(); clearTimeout(this.ct); }\n\n  copy(key, val) {\n    try { navigator.clipboard.writeText(val); } catch (e) {}\n    this.setState({ copied: key });\n    clearTimeout(this.ct);\n    this.ct = setTimeout(() => this.setState({ copied: null }), 1400);\n  }\n\n  renderVals() {\n    const p = this.props;\n    const seen = this.state.seen;\n    const rv = {};\n    KEYS.forEach(k => { const on = !!seen[k]; rv[k] = { o: on ? 1 : 0, y: on ? '0px' : '28px', mark: on ? '100%' : '0%', stamp: on ? 1 : 2.2, bar: on ? 1 : 0, s: on ? 1 : 0.7, vy: on ? '0px' : '30px', r1: on ? '-2deg' : '-6deg', r2: on ? '1deg' : '4deg' }; });\n    const split = (str, k, base) => { const ws = str.split(' '); return ws.map((t, i) => ({ t, sp: i < ws.length - 1 ? ' ' : '', y: seen[k] ? '0%' : '105%', o: seen[k] ? 1 : 0, d: (base + i * 110) + 'ms' })); };\n    rv.d.y2 = seen.d ? '0%' : '105%'; rv.d.line = seen.d ? 1 : 0;\n    const ld = { o: this.state.loaded ? 1 : 0, y: this.state.loaded ? '0%' : '105%', s: this.state.loaded ? 1 : 0, x: this.state.loaded ? '0px' : '-12px' };\n    const chips = (str, k, base) => str.split(',').map(s => s.trim()).filter(Boolean).map((t, i) => ({ t, o: seen[k] ? 1 : 0, y: seen[k] ? '0px' : '8px', s: seen[k] ? 1 : 0.8, d: (base + i * 70) + 'ms' }));\n    const intro = p.arjunIntroVideo || '';\n    const walk = p.arjunWalkthroughVideo || '';\n    const email = p.testEmail ?? 'demo@arjun.app';\n    const pass = p.testPassword ?? 'Demo@1234';\n    const ndaName = p.ndaProjectName ?? 'Project Compass';\n    const contact = p.contactEmail ?? 'hello@example.com';\n    const copied = this.state.copied;\n    return {\n      r1: this.rs[0], r2: this.rs[1], r3: this.rs[2], r4: this.rs[3],\n      hArjun: split('EVIRA 1.0', 'a', 100), hNda: split(ndaName, 'b', 100), hPop: split('Pop-up', 'c', 100), hCta: split('Like what you see?', 'd', 0).map((w, i, a) => i === a.length - 1 ? { ...w, sp: ' ' } : w),\n      rv, ld,\n      hasIntro: !!intro, noIntro: !intro, introVideo: intro,\n      hasWalk: !!walk, noWalk: !walk, walkVideo: walk,\n      psr: [\n        { k: 'PROBLEM', i: 0, v: 'Field work was tracked across spreadsheets, WhatsApp threads and one ops lead\u2019s memory. Nobody could say what was done, saved or handed off.', color: '#d4491f' },\n        { k: 'WHAT I DID', i: 1, v: 'Shadowed the team for two days instead of interviewing them. That cut a twelve-screen wishlist down to three jobs: see today\u2019s work, log it fast (even offline), hand it off clearly.', color: '#2440b8' },\n        { k: 'RESULT', i: 2, v: 'One app the team actually opens. The real test: the ops lead stopped keeping her own spreadsheet.', color: '#3a9a5b' }\n      ].map(s => ({ ...s, o: seen.a ? 1 : 0, x: seen.a ? '0px' : '-16px', d: (500 + s.i * 150) + 'ms' })),\n      arjunNotion: p.arjunNotionUrl || '#',\n      playStore: p.playStoreUrl || '#',\n      creds: [\n        { k: 'EMAIL', v: email, label: copied === 'e' ? 'Copied \u2713' : 'Copy', bg: copied === 'e' ? '#b8dccb' : '#fff', copy: () => this.copy('e', email) },\n        { k: 'PASSWORD', v: pass, label: copied === 'p' ? 'Copied \u2713' : 'Copy', bg: copied === 'p' ? '#b8dccb' : '#fff', copy: () => this.copy('p', pass) }\n      ],\n      arjunTools: chips(p.arjunTools ?? 'Figma, FigJam, Notion, Jira', 'a', 900),\n      arjunTeam: chips(p.arjunTeam ?? 'Founder, Android devs, Ops team', 'a', 1100),\n      ndaName, ndaNameUpper: ndaName.toUpperCase(),\n      ndaNotion: p.ndaNotionUrl || '#',\n      ndaMailto: 'mailto:' + contact + '?subject=' + encodeURIComponent('Access request: ' + ndaName + ' case study'),\n      ndaTools: chips(p.ndaTools ?? 'Figma, Notion, Google Meet', 'b', 400),\n      ndaTeam: chips(p.ndaTeam ?? 'US client, Dev team, PM', 'b', 600)\n    };\n  }\n}\n";
+window.__DC_SRC = "\nconst KEYS = ['a', 'b', 'c', 'd'];\n\nclass Component extends DCLogic {\n  state = { seen: {}, copied: null };\n  rs = KEYS.map(() => React.createRef());\n\n  componentDidMount() {\n    this.lt = setTimeout(() => this.setState({ loaded: true }), 60);\n    if (!('IntersectionObserver' in window)) return this.setState({ seen: { a: 1, b: 1, c: 1, d: 1 } });\n    this.io = new IntersectionObserver((es) => es.forEach(e => {\n      if (e.isIntersecting) {\n        const k = e.target.getAttribute('data-k');\n        this.setState(s => ({ seen: { ...s.seen, [k]: 1 } }));\n        this.io.unobserve(e.target);\n      }\n    }), { threshold: 0.08 });\n    this.rs.forEach((r, i) => { if (r.current) { r.current.setAttribute('data-k', KEYS[i]); this.io.observe(r.current); } });\n  }\n  componentWillUnmount() { this.io && this.io.disconnect(); clearTimeout(this.ct); }\n\n  copy(key, val) {\n    try { navigator.clipboard.writeText(val); } catch (e) {}\n    this.setState({ copied: key });\n    clearTimeout(this.ct);\n    this.ct = setTimeout(() => this.setState({ copied: null }), 1400);\n  }\n\n  renderVals() {\n    const p = this.props;\n    const seen = this.state.seen;\n    const rv = {};\n    KEYS.forEach(k => { const on = !!seen[k]; rv[k] = { o: on ? 1 : 0, y: on ? '0px' : '28px', mark: on ? '100%' : '0%', stamp: on ? 1 : 2.2, bar: on ? 1 : 0, s: on ? 1 : 0.7, vy: on ? '0px' : '30px', r1: on ? '-2deg' : '-6deg', r2: on ? '1deg' : '4deg' }; });\n    const split = (str, k, base) => { const ws = str.split(' '); return ws.map((t, i) => ({ t, sp: i < ws.length - 1 ? ' ' : '', y: seen[k] ? '0%' : '105%', o: seen[k] ? 1 : 0, d: (base + i * 110) + 'ms' })); };\n    rv.d.y2 = seen.d ? '0%' : '105%'; rv.d.line = seen.d ? 1 : 0;\n    const ld = { o: this.state.loaded ? 1 : 0, y: this.state.loaded ? '0%' : '105%', s: this.state.loaded ? 1 : 0, x: this.state.loaded ? '0px' : '-12px' };\n    const chips = (str, k, base) => str.split(',').map(s => s.trim()).filter(Boolean).map((t, i) => ({ t, o: seen[k] ? 1 : 0, y: seen[k] ? '0px' : '8px', s: seen[k] ? 1 : 0.8, d: (base + i * 70) + 'ms' }));\n    const intro = p.arjunIntroVideo || '';\n    const walk = p.arjunWalkthroughVideo || '';\n    const email = p.testEmail ?? 'demo@arjun.app';\n    const pass = p.testPassword ?? 'Demo@1234';\n    const ndaName = 'Project Compass';\n    const copied = this.state.copied;\n    return {\n      r1: this.rs[0], r2: this.rs[1], r3: this.rs[2], r4: this.rs[3],\n      hArjun: split('EVIRA', 'a', 100), hNda: split(ndaName, 'b', 100), hPop: split('Pop-up', 'c', 100), hCta: split('Like what you see?', 'd', 0).map((w, i, a) => i === a.length - 1 ? { ...w, sp: ' ' } : w),\n      rv, ld,\n      hasIntro: !!intro, noIntro: !intro, introVideo: intro,\n      hasWalk: !!walk, noWalk: !walk, walkVideo: walk,\n      arjunDecisions: [\n        {\n          headline: 'Removed the login-or-signup choice',\n          short: 'Users had to choose, even though the app could already tell from their phone number.',\n          problem: 'Non-technical users faced a Login vs Signup decision on the first screen. The system could already check if a phone number existed.',\n          decision: 'One path for everyone: phone number → OTP → the app checks the number → new or returning user flow. Email is asked only from new users.',\n          outcome: 'Everyone starts the same way, and returning users skip details they’ve already given.'\n        },\n        {\n          headline: 'Made technical camera settings easy to understand',\n          short: 'Sensitivity, alert interval and zones meant little to non-technical users.',\n          problem: 'Camera configuration had many technical settings, and the screen risked feeling overwhelming.',\n          decision: 'Went through 8–10 versions. Added plain-language explanations with real examples, detection on by default, and Everyday / Weekdays / Weekend schedule shortcuts.',\n          outcome: 'Each setting now explains itself, so users can choose without technical knowledge.'\n        },\n        {\n          headline: 'Filled empty space with controls, not decoration',\n          short: 'I cut an unnecessary graph, then the dashboard felt empty.',\n          problem: 'The dashboard graph wasn’t essential. After removing it, feedback was that the screen felt too empty.',\n          decision: 'Instead of adding filler, I added Quick Controls (WhatsApp alerts, app alerts, siren), kept the siren separate, and added clear device selection.',\n          outcome: 'The space went to useful controls, while full settings stayed in Settings.'\n        }\n      ].map((decision, i) => ({ ...decision, o: seen.a ? 1 : 0, d: (350 + i * 120) + 'ms' })),\n      ndaDecisions: [\n        {\n          headline: 'Put recommendations ahead of the chatbot',\n          short: 'A chatbot-first dashboard made users know what to ask.',\n          problem: 'The dashboard centred on an AI chatbot, and first-time users saw a search history section with nothing in it.',\n          decision: 'Made personalised program recommendations the main focus after profile setup, moved the chatbot to a supporting role, removed history for new users and added “Browse by Need”.',\n          outcome: 'Users see relevant help right after setup. Ongoing project, not yet measured.'\n        },\n        {\n          headline: 'Pushed back on one-tap login',\n          short: 'The founder wanted OTP or Google sign-in, but these users value control over their data.',\n          problem: 'The fastest login options didn’t fit users who are careful about sharing personal information.',\n          decision: 'Recommended traditional email and password signup so users choose what they share.',\n          outcome: 'The client agreed in the first MVP review, and email signup became the approach.'\n        },\n        {\n          headline: 'Designed two directions to set the tone early',\n          short: 'Official and trustworthy, or warm and supportive?',\n          problem: 'Users had just lost their jobs. The product had to feel trustworthy without feeling cold or overwhelming.',\n          decision: 'Designed the same 9 screens in two directions (official vs warm), shipped both in one week, and recommended the warm direction for people under stress.',\n          outcome: 'The client chose the same direction, so the style was agreed in the first phase.'\n        }\n      ].map((decision, i) => ({ ...decision, o: seen.b ? 1 : 0, d: (350 + i * 120) + 'ms' })),\n      arjunNotion: p.arjunNotionUrl || '#',\n      playStore: p.playStoreUrl || '#',\n      creds: [\n        { k: 'EMAIL', v: email, label: copied === 'e' ? 'Copied ✓' : 'Copy', bg: copied === 'e' ? '#b8dccb' : '#fff', copy: () => this.copy('e', email) },\n        { k: 'PASSWORD', v: pass, label: copied === 'p' ? 'Copied ✓' : 'Copy', bg: copied === 'p' ? '#b8dccb' : '#fff', copy: () => this.copy('p', pass) }\n      ],\n      arjunTools: chips(p.arjunTools ?? 'Figma, FigJam, Notion, Jira', 'a', 900),\n      arjunTeam: chips(p.arjunTeam ?? 'Founder, Android devs, Ops team', 'a', 1100),\n      ndaName, ndaNameUpper: ndaName.toUpperCase(),\n      ndaTools: chips(p.ndaTools ?? 'Figma, Notion, Google Meet', 'b', 400),\n      ndaTeam: chips(p.ndaTeam ?? 'US client, Dev team, PM', 'b', 600)\n    };\n  }\n}";
 window.__DC_FN = function (DCLogic, StreamableLogic, React) {
 
 const KEYS = ['a', 'b', 'c', 'd'];
@@ -45,8 +45,7 @@ class Component extends DCLogic {
     const walk = p.arjunWalkthroughVideo || '';
     const email = p.testEmail ?? 'demo@arjun.app';
     const pass = p.testPassword ?? 'Demo@1234';
-    const ndaName = p.ndaProjectName ?? 'Project Compass';
-    const contact = p.contactEmail ?? 'hello@example.com';
+    const ndaName = 'Project Compass';
     const copied = this.state.copied;
     return {
       r1: this.rs[0], r2: this.rs[1], r3: this.rs[2], r4: this.rs[3],
@@ -54,11 +53,52 @@ class Component extends DCLogic {
       rv, ld,
       hasIntro: !!intro, noIntro: !intro, introVideo: intro,
       hasWalk: !!walk, noWalk: !walk, walkVideo: walk,
-      psr: [
-        { k: 'PROBLEM', i: 0, v: 'Setup asked users to choose a camera from a list. I noticed that if their camera didn’t appear, they had no way to continue.', color: '#d4491f' },
-        { k: 'WHAT I DID', i: 1, v: 'I worked with the developers on a manual setup option. Users could enter the camera’s stream address and check the live preview before connecting it.', color: '#2440b8' },
-        { k: 'RESULT', i: 2, v: 'Users could confirm they had the right camera and finish setup even when automatic discovery missed it.', color: '#3a9a5b' }
-      ].map(s => ({ ...s, o: seen.a ? 1 : 0, x: seen.a ? '0px' : '-16px', d: (500 + s.i * 150) + 'ms' })),
+      arjunDecisions: [
+        {
+          headline: 'Removed the login-or-signup choice',
+          short: 'Users had to choose, even though the app could already tell from their phone number.',
+          problem: 'Non-technical users faced a Login vs Signup decision on the first screen. The system could already check if a phone number existed.',
+          decision: 'One path for everyone: phone number → OTP → the app checks the number → new or returning user flow. Email is asked only from new users.',
+          outcome: 'Everyone starts the same way, and returning users skip details they’ve already given.'
+        },
+        {
+          headline: 'Made technical camera settings easy to understand',
+          short: 'Sensitivity, alert interval and zones meant little to non-technical users.',
+          problem: 'Camera configuration had many technical settings, and the screen risked feeling overwhelming.',
+          decision: 'Went through 8–10 versions. Added plain-language explanations with real examples, detection on by default, and Everyday / Weekdays / Weekend schedule shortcuts.',
+          outcome: 'Each setting now explains itself, so users can choose without technical knowledge.'
+        },
+        {
+          headline: 'Filled empty space with controls, not decoration',
+          short: 'I cut an unnecessary graph, then the dashboard felt empty.',
+          problem: 'The dashboard graph wasn’t essential. After removing it, feedback was that the screen felt too empty.',
+          decision: 'Instead of adding filler, I added Quick Controls (WhatsApp alerts, app alerts, siren), kept the siren separate, and added clear device selection.',
+          outcome: 'The space went to useful controls, while full settings stayed in Settings.'
+        }
+      ].map((decision, i) => ({ ...decision, o: seen.a ? 1 : 0, d: (350 + i * 120) + 'ms' })),
+      ndaDecisions: [
+        {
+          headline: 'Put recommendations ahead of the chatbot',
+          short: 'A chatbot-first dashboard made users know what to ask.',
+          problem: 'The dashboard centred on an AI chatbot, and first-time users saw a search history section with nothing in it.',
+          decision: 'Made personalised program recommendations the main focus after profile setup, moved the chatbot to a supporting role, removed history for new users and added “Browse by Need”.',
+          outcome: 'Users see relevant help right after setup. Ongoing project, not yet measured.'
+        },
+        {
+          headline: 'Pushed back on one-tap login',
+          short: 'The founder wanted OTP or Google sign-in, but these users value control over their data.',
+          problem: 'The fastest login options didn’t fit users who are careful about sharing personal information.',
+          decision: 'Recommended traditional email and password signup so users choose what they share.',
+          outcome: 'The client agreed in the first MVP review, and email signup became the approach.'
+        },
+        {
+          headline: 'Designed two directions to set the tone early',
+          short: 'Official and trustworthy, or warm and supportive?',
+          problem: 'Users had just lost their jobs. The product had to feel trustworthy without feeling cold or overwhelming.',
+          decision: 'Designed the same 9 screens in two directions (official vs warm), shipped both in one week, and recommended the warm direction for people under stress.',
+          outcome: 'The client chose the same direction, so the style was agreed in the first phase.'
+        }
+      ].map((decision, i) => ({ ...decision, o: seen.b ? 1 : 0, d: (350 + i * 120) + 'ms' })),
       arjunNotion: p.arjunNotionUrl || '#',
       playStore: p.playStoreUrl || '#',
       creds: [
@@ -68,8 +108,6 @@ class Component extends DCLogic {
       arjunTools: chips(p.arjunTools ?? 'Figma, FigJam, Notion, Jira', 'a', 900),
       arjunTeam: chips(p.arjunTeam ?? 'Founder, Android devs, Ops team', 'a', 1100),
       ndaName, ndaNameUpper: ndaName.toUpperCase(),
-      ndaNotion: p.ndaNotionUrl || '#',
-      ndaMailto: 'mailto:' + contact + '?subject=' + encodeURIComponent('Access request: ' + ndaName + ' case study'),
       ndaTools: chips(p.ndaTools ?? 'Figma, Notion, Google Meet', 'b', 400),
       ndaTeam: chips(p.ndaTeam ?? 'US client, Dev team, PM', 'b', 600)
     };
@@ -228,6 +266,29 @@ a:hover{color:#d4491f}
 .evira-case-study-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1rem;border:1.5px solid #111;border-radius:999px;background:#111;color:#fbfbfa;font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease}
 .evira-case-study-notion{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1rem;border:1.5px solid #111;border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){.evira-case-study-links{align-items:stretch;flex-direction:column}.evira-case-study-primary,.evira-case-study-notion{width:100%}}
+.project-meta{display:flex;flex-wrap:wrap;gap:.4rem .7rem;margin:1rem 0 0;color:#565650;font-size:.85rem}
+.project-block{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(16rem,.75fr);gap:clamp(2.5rem,6vw,5rem);align-items:start}
+.project-intro{min-width:0}
+.project-media{grid-column:2;grid-row:1}
+.decision-section{grid-column:1/-1;margin-top:.5rem}
+.decision-heading{margin:0;font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.decision-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.decision-card{min-width:0;padding:1rem;border:1px solid #e6e3dc;border-radius:10px;background:#fffefa;box-shadow:0 6px 16px rgba(17,17,17,.07)}
+.decision-card summary{cursor:pointer;list-style-position:inside}
+.decision-card summary::marker{color:#d4491f}
+.decision-headline{display:block;font-weight:700;line-height:1.35}
+.decision-summary{display:block;margin-top:.45rem;color:#4f4f49;font-size:.86rem;line-height:1.45}
+.decision-content{padding-top:.8rem}
+.decision-content p{margin:.75rem 0 0;color:#33332f;font-size:.84rem;line-height:1.5}
+.decision-content p:first-child{margin-top:0}
+.decision-content strong{display:block;margin-bottom:.12rem;color:#111;font-size:.76rem}
+.project-note{margin:1rem 0 0;color:#565650;font-size:.9rem;line-height:1.55}
+.project-links{grid-column:1/-1}
+.decision-card summary:focus-visible{outline:2px solid #d4491f;outline-offset:4px}
+.project-callout{margin:0 0 clamp(2.5rem,5vw,3.5rem);padding:1rem 1.2rem;border-left:3px solid #d4491f;background:#f4efe2;color:#33332f;font-size:.95rem;line-height:1.6}
+@media(max-width:800px){.project-block{grid-template-columns:minmax(0,1fr)}.project-media{grid-column:1;grid-row:auto;position:relative!important;top:auto!important}}
+@media(max-width:700px){.decision-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.project-meta{gap:.35rem .55rem;font-size:.8rem}.decision-card{padding:.9rem}.nda-action{width:100%;justify-content:center}.project-callout{padding:.9rem 1rem}}
 @keyframes floatY{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
 @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(17,17,17,.35)}70%{box-shadow:0 0 0 16px rgba(17,17,17,0)}100%{box-shadow:0 0 0 0 rgba(17,17,17,0)}}
 @keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
@@ -258,131 +319,84 @@ a:hover{color:#d4491f}
         <p style="margin:0 0 .7rem;font-family:'Caveat Brush',cursive;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.1;color:#2440b8;opacity:{{ ld.o }};transform:rotate(-3deg) translateX({{ ld.x }});transition:opacity .5s ease 1.4s,transform .6s cubic-bezier(.34,1.56,.64,1) 1.4s">+ side project,<br>just for fun</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.6rem;opacity:{{ ld.o }};transition:opacity .6s ease 1.1s">
-        <a href="#arjun" style="display:inline-flex;align-items:baseline;gap:.5rem;font-size:.95rem;font-weight:700;transition:color .2s ease" style-hover="color:#d4491f"><span style="font-family:'Special Elite',monospace;font-size:.8rem;color:#d4491f">01</span>EVIRA <span style="color:#6b6b66;font-weight:400">· shipped</span> ↓</a>
+        <a href="#evira" style="display:inline-flex;align-items:baseline;gap:.5rem;font-size:.95rem;font-weight:700;transition:color .2s ease" style-hover="color:#d4491f"><span style="font-family:'Special Elite',monospace;font-size:.8rem;color:#d4491f">01</span>EVIRA <span style="color:#6b6b66;font-weight:400">· shipped</span> ↓</a>
         <a href="#nda" style="display:inline-flex;align-items:baseline;gap:.5rem;font-size:.95rem;font-weight:700;transition:color .2s ease" style-hover="color:#d4491f"><span style="font-family:'Special Elite',monospace;font-size:.8rem;color:#d4491f">02</span>{{ ndaName }} <span style="color:#6b6b66;font-weight:400">· under NDA</span> ↓</a>
       </div>
     </section>
 
     <!-- ============ EVIRA ============ -->
-    <section id="arjun" ref="{{ r1 }}" data-screen-label="03 EVIRA" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:clamp(2.5rem,6vw,5rem);align-items:start;padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(3.5rem,7vw,5rem);border-top:1.5px solid #111;opacity:{{ rv.a.o }};transform:translateY({{ rv.a.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
-      <div style="display:grid;gap:2.4rem;min-width:0">
-        <div>
-          <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">
-            <span style="font-family:'Special Elite',monospace;font-size:.85rem;color:#d4491f">01</span>
-            <span style="padding:.3rem .65rem;border:1px solid #111;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.08em">CASE STUDY</span>
-            <span style="display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .65rem;border-radius:999px;background:#b8dccb;font-size:.62rem;font-weight:700;letter-spacing:.08em"><span style="width:.45rem;height:.45rem;border-radius:50%;background:#1f7a45;animation:dotPulse 1.8s ease-in-out infinite"></span>LIVE ON PLAY STORE</span>
-          </div>
-          <h2 style="margin:.9rem 0 0;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1"><sc-for list="{{ hArjun }}" as="w" hint-placeholder-count="2"><span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em"><span style="display:inline-block;transform:translateY({{ w.y }});opacity:{{ w.o }};transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ w.d }},opacity .5s ease {{ w.d }}">{{ w.t }}</span></span>{{ w.sp }}</sc-for></h2>
-          <p style="max-width:32rem;margin:.9rem 0 0;color:#33332f;font-size:1.02rem;line-height:1.65;text-wrap:pretty"><strong>See what’s happening through your existing CCTV cameras, right on WhatsApp.</strong></p>
-          <p style="max-width:32rem;margin:.65rem 0 0;color:#33332f;font-size:.98rem;line-height:1.65;text-wrap:pretty">EVIRA connects to a business’s existing CCTV cameras and uses AI to detect activity. It sends WhatsApp alerts describing what happened, where it happened, and who was involved if EVIRA recognizes them.</p>
-          <div class="evira-case-study-links">
-            <a class="evira-case-study-primary" href="evira.html" style-hover="background:#ffd84d;color:#111;transform:translateY(-2px);box-shadow:4px 5px 0 #111">Explore key design decisions →</a>
-            <a class="evira-case-study-notion" href="https://app.notion.com/p/EVIRA-AI-Security-Safety-40f889dc6d3680c5b998fce697067542?source=copy_link" target="_blank" rel="noopener noreferrer">Read the full story on Notion ↗</a>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.3rem">
-            <div><small style="display:block;color:#6b6b66;font-size:.6rem;font-weight:700;letter-spacing:.12em">ROLE</small><span style="font-size:.9rem;font-weight:500">Sole product designer</span></div>
-            <div><small style="display:block;color:#6b6b66;font-size:.6rem;font-weight:700;letter-spacing:.12em">PLATFORM</small><span style="font-size:.9rem;font-weight:500">Android</span></div>
-            <div><small style="display:block;color:#6b6b66;font-size:.6rem;font-weight:700;letter-spacing:.12em">YEAR</small><span style="font-size:.9rem;font-weight:500">2025</span></div>
-          </div>
-        </div>
-
-        <div>
-          <p style="margin:0;color:#6b6b66;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">My role</p>
-          <p style="max-width:38rem;margin:.6rem 0 0;color:#33332f;font-size:.95rem;line-height:1.6;text-wrap:pretty">I was EVIRA’s sole UI/UX designer. I joined after the hardware and the first version of the mobile app were in place. I worked with the founder and developers to improve sign-in, the dashboard, and customer support, and I designed the steps for connecting the device and setting up cameras.</p>
-        </div>
-
-        <div>
-          <p style="margin:0;color:#6b6b66;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">One problem I solved</p>
-          <h3 style="margin:.6rem 0 0;font-size:clamp(1.6rem,2.8vw,2.1rem);font-weight:700;letter-spacing:-.04em;line-height:1.15;text-wrap:balance">What if EVIRA couldn’t find your camera?</h3>
-          <div style="display:grid;gap:0;margin-top:1.4rem;border-top:1px solid #e6e6e3">
-            <sc-for list="{{ psr }}" as="s" hint-placeholder-count="3">
-              <div style="display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid #e6e6e3;opacity:{{ s.o }};transform:translateX({{ s.x }});transition:opacity .6s ease {{ s.d }},transform .7s cubic-bezier(.2,.8,.2,1) {{ s.d }}">
-                <span style="font-family:'Special Elite',monospace;font-size:.78rem;color:{{ s.color }}">{{ s.k }}</span>
-                <p style="margin:0;color:#33332f;font-size:.95rem;line-height:1.6;text-wrap:pretty">{{ s.v }}</p>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:.8rem">
-          <a href="https://play.google.com/store/apps/details?id=com.arjun.ebits&amp;pcampaignid=web_share" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.4rem;border:1.5px solid #111;border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease" style-hover="background:#ffd84d;color:#111;transform:translateY(-3px) rotate(1deg);box-shadow:4px 5px 0 #111">▶ Get it on Play Store</a>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.4rem">
-          <div>
-            <small style="display:block;margin-bottom:.6rem;color:#6b6b66;font-size:.62rem;font-weight:700;letter-spacing:.12em">TOOLS</small>
-            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-              <sc-for list="{{ arjunTools }}" as="t" hint-placeholder-count="4"><span style="display:inline-block;padding:.32rem .65rem;border:1px solid #111;border-radius:999px;font-size:.72rem;font-weight:700;opacity:{{ t.o }};transform:translateY({{ t.y }}) scale({{ t.s }});transition:opacity .4s ease {{ t.d }},transform .5s cubic-bezier(.34,1.56,.64,1) {{ t.d }},background .2s ease" style-hover="background:#ffd84d">{{ t.t }}</span></sc-for>
-            </div>
-          </div>
-          <div>
-            <small style="display:block;margin-bottom:.6rem;color:#6b6b66;font-size:.62rem;font-weight:700;letter-spacing:.12em">WORKED WITH</small>
-            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-              <sc-for list="{{ arjunTeam }}" as="t" hint-placeholder-count="3"><span style="display:inline-block;padding:.32rem .65rem;border-radius:999px;background:#f4efe2;font-size:.72rem;opacity:{{ t.o }};transform:translateY({{ t.y }}) scale({{ t.s }});transition:opacity .4s ease {{ t.d }},transform .5s cubic-bezier(.34,1.56,.64,1) {{ t.d }}">{{ t.t }}</span></sc-for>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <aside aria-label="EVIRA walkthrough video" style="position:sticky;top:1.5rem;display:grid;justify-items:center;gap:1rem">
-        <div style="position:relative;width:min(18rem,80vw);aspect-ratio:9/19.5;padding:.55rem;border-radius:2.6rem;background:#151515;box-shadow:0 30px 60px rgba(17,17,17,.22),inset 0 0 0 2px #2b2b2b">
-          <div style="position:absolute;top:1.1rem;left:50%;z-index:2;width:4.8rem;height:1.25rem;border-radius:999px;background:#151515;transform:translateX(-50%)"></div>
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2.1rem;background:#eef3f6">
-            <sc-if value="{{ hasWalk }}" hint-placeholder-val="{{ false }}">
-              <video src="{{ walkVideo }}" autoplay="" muted="" loop="" playsinline="" style="display:block;width:100%;height:100%;object-fit:cover"></video>
-            </sc-if>
-          </div>
-        </div>
-        <p style="margin:0;max-width:16rem;text-align:center;font-family:'Caveat Brush',cursive;font-size:1.3rem;line-height:1.15;color:#2440b8;transform:rotate(-1.5deg)">me using EVIRA, start to finish</p>
-      </aside>
-    </section>
-
-    <!-- ============ NDA PROJECT ============ -->
-    <section id="nda" ref="{{ r2 }}" data-screen-label="03 NDA project" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:clamp(2rem,5vw,4rem);align-items:start;padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(3.5rem,7vw,5rem);border-top:1.5px solid #111;opacity:{{ rv.b.o }};transform:translateY({{ rv.b.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
-      <div>
+    <section id="evira" class="project-block" ref="{{ r1 }}" data-screen-label="03 EVIRA" style="padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(3.5rem,7vw,5rem);border-top:1.5px solid #111;opacity:{{ rv.a.o }};transform:translateY({{ rv.a.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
+      <div class="project-intro">
         <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">
-          <span style="font-family:'Special Elite',monospace;font-size:.85rem;color:#d4491f">02</span>
-          <span style="padding:.3rem .65rem;border:1px solid #111;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.08em">CLIENT WORK</span>
-          <span style="padding:.3rem .65rem;border-radius:999px;background:#111;color:#fbfbfa;font-size:.62rem;font-weight:700;letter-spacing:.08em">UNDER NDA</span>
+          <span style="font-family:'Special Elite',monospace;font-size:.85rem;color:#d4491f">01</span>
+          <span style="padding:.3rem .65rem;border:1px solid #111;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.08em">CASE STUDY</span>
+          <span style="display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .65rem;border-radius:999px;background:#b8dccb;font-size:.62rem;font-weight:700;letter-spacing:.08em"><span style="width:.45rem;height:.45rem;border-radius:50%;background:#1f7a45;animation:dotPulse 1.8s ease-in-out infinite"></span>LIVE ON PLAY STORE</span>
         </div>
-        <h2 style="margin:.9rem 0 0;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1"><sc-for list="{{ hNda }}" as="w" hint-placeholder-count="2"><span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em"><span style="display:inline-block;transform:translateY({{ w.y }});opacity:{{ w.o }};transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ w.d }},opacity .5s ease {{ w.d }}">{{ w.t }}</span></span>{{ w.sp }}</sc-for></h2>
-        <p style="margin:.4rem 0 0;font-family:'Caveat Brush',cursive;font-size:1.25rem;color:#6b6b66">codename, real name stays private</p>
-        <p style="max-width:32rem;margin:1rem 0 0;color:#33332f;font-size:1.02rem;line-height:1.65;text-wrap:pretty">A phase-one web product for a US client. I owned the design end to end and handled client communication directly.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1.4rem;margin-top:1.8rem">
-          <div>
-            <small style="display:block;margin-bottom:.6rem;color:#6b6b66;font-size:.62rem;font-weight:700;letter-spacing:.12em">TOOLS</small>
-            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-              <sc-for list="{{ ndaTools }}" as="t" hint-placeholder-count="3"><span style="display:inline-block;padding:.32rem .65rem;border:1px solid #111;border-radius:999px;font-size:.72rem;font-weight:700;opacity:{{ t.o }};transform:translateY({{ t.y }}) scale({{ t.s }});transition:opacity .4s ease {{ t.d }},transform .5s cubic-bezier(.34,1.56,.64,1) {{ t.d }},background .2s ease" style-hover="background:#ffd84d">{{ t.t }}</span></sc-for>
-            </div>
-          </div>
-          <div>
-            <small style="display:block;margin-bottom:.6rem;color:#6b6b66;font-size:.62rem;font-weight:700;letter-spacing:.12em">WORKED WITH</small>
-            <div style="display:flex;flex-wrap:wrap;gap:.4rem">
-              <sc-for list="{{ ndaTeam }}" as="t" hint-placeholder-count="3"><span style="display:inline-block;padding:.32rem .65rem;border-radius:999px;background:#f4efe2;font-size:.72rem;opacity:{{ t.o }};transform:translateY({{ t.y }}) scale({{ t.s }});transition:opacity .4s ease {{ t.d }},transform .5s cubic-bezier(.34,1.56,.64,1) {{ t.d }}">{{ t.t }}</span></sc-for>
-            </div>
-          </div>
+        <h2 style="margin:.9rem 0 0;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1"><sc-for list="{{ hArjun }}" as="w" hint-placeholder-count="2"><span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em"><span style="display:inline-block;transform:translateY({{ w.y }});opacity:{{ w.o }};transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ w.d }},opacity .5s ease {{ w.d }}">{{ w.t }}</span></span>{{ w.sp }}</sc-for></h2>
+        <p style="max-width:38rem;margin:.9rem 0 0;color:#33332f;font-size:1.02rem;line-height:1.65;text-wrap:pretty">An AI hardware device and companion app that makes existing CCTV cameras smarter.</p>
+        <div class="project-meta" aria-label="Project metadata">Sole product designer · Android · Live on Play Store</div>
+      </div>
+
+      <div class="decision-section">
+        <h3 class="decision-heading">Decisions I made</h3>
+        <div class="decision-list">
+          <sc-for list="{{ arjunDecisions }}" as="d" hint-placeholder-count="3">
+            <details class="decision-card" style="opacity:{{ d.o }};transition:opacity .5s ease {{ d.d }}">
+              <summary><span class="decision-headline">{{ d.headline }}</span><span class="decision-summary">{{ d.short }}</span></summary>
+              <div class="decision-content"><p><strong>The Problem</strong>{{ d.problem }}</p><p><strong>My Decision</strong>{{ d.decision }}</p><p><strong>The Outcome</strong>{{ d.outcome }}</p></div>
+            </details>
+          </sc-for>
         </div>
       </div>
 
-      <div style="position:relative;padding:2.2rem 1.8rem 1.8rem;background:#e6dcc6;border-radius:0 10px 10px 10px;box-shadow:0 18px 40px rgba(17,17,17,.12);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease" style-hover="transform:translateY(-5px) rotate(.6deg);box-shadow:0 26px 48px rgba(17,17,17,.16)">
-        <span style="position:absolute;top:-1.15rem;left:0;width:40%;height:1.2rem;background:#e6dcc6;border-radius:8px 8px 0 0"></span>
-        <span style="position:absolute;top:1.1rem;right:1.2rem;z-index:2;padding:.3rem .6rem;border:2.5px solid #d4491f;color:#d4491f;font-family:'Special Elite',monospace;font-size:.8rem;letter-spacing:.12em;opacity:{{ rv.b.o }};transform:rotate(-8deg) scale({{ rv.b.stamp }});transition:opacity .2s ease .5s,transform .45s cubic-bezier(.34,1.56,.64,1) .5s">NDA</span>
-        <div style="padding:1.4rem 1.3rem;background:#fffdfa;box-shadow:0 6px 14px rgba(17,17,17,.08)">
-          <p style="margin:0;font-family:'Special Elite',monospace;font-size:.85rem;color:#23231f">CASE STUDY — {{ ndaNameUpper }}</p>
-          <div style="display:grid;gap:.7rem;margin-top:1.1rem">
-            <span style="display:block;height:.8rem;width:88%;background:#111;transform:scaleX({{ rv.b.bar }});transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1) .7s"></span>
-            <span style="display:block;height:.8rem;width:64%;background:#111;transform:scaleX({{ rv.b.bar }});transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1) .85s"></span>
-            <span style="display:block;height:.8rem;width:76%;background:#111;transform:scaleX({{ rv.b.bar }});transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1) 1s"></span>
+      <div class="project-links evira-case-study-links">
+        <a class="evira-case-study-primary" href="evira.html" style-hover="background:#ffd84d;color:#111;transform:translateY(-2px);box-shadow:4px 5px 0 #111">Explore key design decisions →</a>
+        <a class="evira-case-study-notion" href="https://app.notion.com/p/EVIRA-AI-Security-Safety-40f889dc6d3680c5b998fce697067542?source=copy_link" target="_blank" rel="noopener noreferrer">Read the full story on Notion ↗</a>
+        <a href="https://play.google.com/store/apps/details?id=com.arjun.ebits&amp;pcampaignid=web_share" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:.5rem;padding:.8rem 1rem;border:1.5px solid #111;border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease" style-hover="background:#ffd84d;color:#111;transform:translateY(-3px) rotate(1deg);box-shadow:4px 5px 0 #111">▶ Get it on Play Store</a>
+      </div>
+
+      <sc-if value="{{ hasWalk }}" hint-placeholder-val="{{ false }}">
+        <aside class="project-media" aria-label="EVIRA walkthrough video" style="display:grid;justify-items:center;gap:1rem">
+          <div style="position:relative;width:min(18rem,80vw);aspect-ratio:9/19.5;padding:.55rem;border-radius:2.6rem;background:#151515;box-shadow:0 30px 60px rgba(17,17,17,.22),inset 0 0 0 2px #2b2b2b">
+            <div style="position:absolute;top:1.1rem;left:50%;z-index:2;width:4.8rem;height:1.25rem;border-radius:999px;background:#151515;transform:translateX(-50%)"></div>
+            <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2.1rem;background:#eef3f6">
+              <video src="{{ walkVideo }}" autoplay="" muted="" loop="" playsinline="" style="display:block;width:100%;height:100%;object-fit:cover"></video>
+            </div>
           </div>
-          <p style="margin:1.2rem 0 0;color:#33332f;font-size:.86rem;line-height:1.55">The full case study lives in Notion and only opens for people I've given access to.</p>
+          <p style="margin:0;max-width:16rem;text-align:center;font-family:'Caveat Brush',cursive;font-size:1.3rem;line-height:1.15;color:#2440b8;transform:rotate(-1.5deg)">me using EVIRA, start to finish</p>
+        </aside>
+      </sc-if>
+    </section>
+
+    <!-- ============ PROJECT COMPASS ============ -->
+    <section id="nda" ref="{{ r2 }}" data-screen-label="03 Project Compass" style="padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(3.5rem,7vw,5rem);border-top:1.5px solid #111;opacity:{{ rv.b.o }};transform:translateY({{ rv.b.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
+      <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap">
+        <span style="font-family:'Special Elite',monospace;font-size:.85rem;color:#d4491f">02</span>
+        <span style="padding:.3rem .65rem;border-radius:999px;background:#111;color:#fbfbfa;font-size:.62rem;font-weight:700;letter-spacing:.08em">Under NDA · Codename</span>
+      </div>
+      <h2 style="margin:.9rem 0 0;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;letter-spacing:-.05em;line-height:1"><sc-for list="{{ hNda }}" as="w" hint-placeholder-count="2"><span style="display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em"><span style="display:inline-block;transform:translateY({{ w.y }});opacity:{{ w.o }};transition:transform .8s cubic-bezier(.2,.8,.2,1) {{ w.d }},opacity .5s ease {{ w.d }}">{{ w.t }}</span></span>{{ w.sp }}</sc-for></h2>
+      <p style="max-width:45rem;margin:.9rem 0 0;color:#33332f;font-size:1.02rem;line-height:1.65;text-wrap:pretty">A platform helping recently laid-off people in the US find assistance programs, jobs and support.</p>
+      <div class="project-meta" aria-label="Project metadata">UI/UX Designer · Web &amp; Mobile · Ongoing</div>
+      <div class="decision-section">
+        <h3 class="decision-heading">Decisions I made</h3>
+        <div class="decision-list">
+          <sc-for list="{{ ndaDecisions }}" as="d" hint-placeholder-count="3">
+            <details class="decision-card" style="opacity:{{ d.o }};transition:opacity .5s ease {{ d.d }}">
+              <summary><span class="decision-headline">{{ d.headline }}</span><span class="decision-summary">{{ d.short }}</span></summary>
+              <div class="decision-content"><p><strong>The Problem</strong>{{ d.problem }}</p><p><strong>My Decision</strong>{{ d.decision }}</p><p><strong>The Outcome</strong>{{ d.outcome }}</p></div>
+            </details>
+          </sc-for>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem">
-          <a href="{{ ndaNotion }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.2rem;border-radius:999px;background:#1c2f52;color:#fff;font-size:.85rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1)" style-hover="color:#ffd84d;transform:translateY(-3px)">🔒 Open in Notion</a>
-          <a href="{{ ndaMailto }}" style="display:inline-flex;align-items:center;padding:.85rem 1.2rem;border:1.5px solid #1c2f52;border-radius:999px;color:#1c2f52;font-size:.85rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s ease" style-hover="background:#fffdfa;color:#1c2f52;transform:translateY(-3px)">Request access</a>
-        </div>
+      </div>
+      <p class="project-note">Details and real screens are under NDA. Full case study available on request.</p>
+      <div class="evira-case-study-links">
+        <a class="evira-case-study-primary" href="project-compass-decisions.html">Explore key decisions →</a>
+        <p class="project-note" style="flex-basis:100%;margin:0">This project is under NDA. I'm happy to walk you through the real screens and decisions on a call.</p>
+        <a class="nda-action" href="hire-me.html#resume" style="display:inline-flex;align-items:center;padding:.85rem 1.2rem;border:1.5px solid #1c2f52;border-radius:999px;color:#1c2f52;font-size:.85rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s ease" style-hover="background:#fffdfa;color:#1c2f52;transform:translateY(-3px)">Want the full story? Let's talk</a>
       </div>
     </section>
 
+    <p class="project-callout">Same problem, opposite answers: phone + OTP for EVIRA’s non-technical users in India, email + password for privacy-conscious US users. I choose the flow based on the users, not habit.</p>
     <!-- ============ SIDE PROJECT ============ -->
     <section ref="{{ r3 }}" data-screen-label="03 Side project — Pop-up" style="padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(3.5rem,7vw,5rem);border-top:1.5px solid #111;opacity:{{ rv.c.o }};transform:translateY({{ rv.c.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(2rem,5vw,4rem);align-items:center">
@@ -415,7 +429,7 @@ a:hover{color:#d4491f}
   </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script="" data-props="{&quot;arjunNotionUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;playStoreUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;testEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;demo@arjun.app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;testPassword&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Demo@1234&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;arjunIntroVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;arjunWalkthroughVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;arjunTools&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Figma, FigJam, Notion, Jira&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;arjunTeam&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Founder, Android devs, Ops team&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA 1.0&quot;},&quot;ndaProjectName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Project Compass&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;},&quot;ndaNotionUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;},&quot;ndaTools&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Figma, Notion, Google Meet&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;},&quot;ndaTeam&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;US client, Dev team, PM&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;},&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;hello@example.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;}}">
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;arjunNotionUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://app.notion.com/p/EVIRA-AI-Security-Safety-40f889dc6d3680c5b998fce697067542?source=copy_link&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;playStoreUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://play.google.com/store/apps/details?id=com.arjun.ebits&amp;pcampaignid=web_share&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;testEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;demo@arjun.app&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;testPassword&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Demo@1234&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;arjunIntroVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;arjunWalkthroughVideo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;arjunTools&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Figma, FigJam, Notion, Jira&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;arjunTeam&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Founder, Android devs, Ops team&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;EVIRA&quot;},&quot;ndaTools&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Figma, Notion, Google Meet&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;},&quot;ndaTeam&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;US client, Dev team, PM&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;NDA project&quot;}}">
 const KEYS = ['a', 'b', 'c', 'd'];
 
 class Component extends DCLogic {
@@ -456,8 +470,7 @@ class Component extends DCLogic {
     const walk = p.arjunWalkthroughVideo || '';
     const email = p.testEmail ?? 'demo@arjun.app';
     const pass = p.testPassword ?? 'Demo@1234';
-    const ndaName = p.ndaProjectName ?? 'Project Compass';
-    const contact = p.contactEmail ?? 'hello@example.com';
+    const ndaName = 'Project Compass';
     const copied = this.state.copied;
     return {
       r1: this.rs[0], r2: this.rs[1], r3: this.rs[2], r4: this.rs[3],
@@ -465,11 +478,52 @@ class Component extends DCLogic {
       rv, ld,
       hasIntro: !!intro, noIntro: !intro, introVideo: intro,
       hasWalk: !!walk, noWalk: !walk, walkVideo: walk,
-      psr: [
-        { k: 'PROBLEM', i: 0, v: 'Setup asked users to choose a camera from a list. I noticed that if their camera didn’t appear, they had no way to continue.', color: '#d4491f' },
-        { k: 'WHAT I DID', i: 1, v: 'I worked with the developers on a manual setup option. Users could enter the camera’s stream address and check the live preview before connecting it.', color: '#2440b8' },
-        { k: 'RESULT', i: 2, v: 'Users could confirm they had the right camera and finish setup even when automatic discovery missed it.', color: '#3a9a5b' }
-      ].map(s => ({ ...s, o: seen.a ? 1 : 0, x: seen.a ? '0px' : '-16px', d: (500 + s.i * 150) + 'ms' })),
+      arjunDecisions: [
+        {
+          headline: 'Removed the login-or-signup choice',
+          short: 'Users had to choose, even though the app could already tell from their phone number.',
+          problem: 'Non-technical users faced a Login vs Signup decision on the first screen. The system could already check if a phone number existed.',
+          decision: 'One path for everyone: phone number → OTP → the app checks the number → new or returning user flow. Email is asked only from new users.',
+          outcome: 'Everyone starts the same way, and returning users skip details they’ve already given.'
+        },
+        {
+          headline: 'Made technical camera settings easy to understand',
+          short: 'Sensitivity, alert interval and zones meant little to non-technical users.',
+          problem: 'Camera configuration had many technical settings, and the screen risked feeling overwhelming.',
+          decision: 'Went through 8–10 versions. Added plain-language explanations with real examples, detection on by default, and Everyday / Weekdays / Weekend schedule shortcuts.',
+          outcome: 'Each setting now explains itself, so users can choose without technical knowledge.'
+        },
+        {
+          headline: 'Filled empty space with controls, not decoration',
+          short: 'I cut an unnecessary graph, then the dashboard felt empty.',
+          problem: 'The dashboard graph wasn’t essential. After removing it, feedback was that the screen felt too empty.',
+          decision: 'Instead of adding filler, I added Quick Controls (WhatsApp alerts, app alerts, siren), kept the siren separate, and added clear device selection.',
+          outcome: 'The space went to useful controls, while full settings stayed in Settings.'
+        }
+      ].map((decision, i) => ({ ...decision, o: seen.a ? 1 : 0, d: (350 + i * 120) + 'ms' })),
+      ndaDecisions: [
+        {
+          headline: 'Put recommendations ahead of the chatbot',
+          short: 'A chatbot-first dashboard made users know what to ask.',
+          problem: 'The dashboard centred on an AI chatbot, and first-time users saw a search history section with nothing in it.',
+          decision: 'Made personalised program recommendations the main focus after profile setup, moved the chatbot to a supporting role, removed history for new users and added “Browse by Need”.',
+          outcome: 'Users see relevant help right after setup. Ongoing project, not yet measured.'
+        },
+        {
+          headline: 'Pushed back on one-tap login',
+          short: 'The founder wanted OTP or Google sign-in, but these users value control over their data.',
+          problem: 'The fastest login options didn’t fit users who are careful about sharing personal information.',
+          decision: 'Recommended traditional email and password signup so users choose what they share.',
+          outcome: 'The client agreed in the first MVP review, and email signup became the approach.'
+        },
+        {
+          headline: 'Designed two directions to set the tone early',
+          short: 'Official and trustworthy, or warm and supportive?',
+          problem: 'Users had just lost their jobs. The product had to feel trustworthy without feeling cold or overwhelming.',
+          decision: 'Designed the same 9 screens in two directions (official vs warm), shipped both in one week, and recommended the warm direction for people under stress.',
+          outcome: 'The client chose the same direction, so the style was agreed in the first phase.'
+        }
+      ].map((decision, i) => ({ ...decision, o: seen.b ? 1 : 0, d: (350 + i * 120) + 'ms' })),
       arjunNotion: p.arjunNotionUrl || '#',
       playStore: p.playStoreUrl || '#',
       creds: [
@@ -479,8 +533,6 @@ class Component extends DCLogic {
       arjunTools: chips(p.arjunTools ?? 'Figma, FigJam, Notion, Jira', 'a', 900),
       arjunTeam: chips(p.arjunTeam ?? 'Founder, Android devs, Ops team', 'a', 1100),
       ndaName, ndaNameUpper: ndaName.toUpperCase(),
-      ndaNotion: p.ndaNotionUrl || '#',
-      ndaMailto: 'mailto:' + contact + '?subject=' + encodeURIComponent('Access request: ' + ndaName + ' case study'),
       ndaTools: chips(p.ndaTools ?? 'Figma, Notion, Google Meet', 'b', 400),
       ndaTeam: chips(p.ndaTeam ?? 'US client, Dev team, PM', 'b', 600)
     };
