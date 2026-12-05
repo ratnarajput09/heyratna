@@ -355,17 +355,17 @@ a:hover{color:#d4491f}
         <a href="https://play.google.com/store/apps/details?id=com.arjun.ebits&amp;pcampaignid=web_share" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:.5rem;padding:.8rem 1rem;border:1.5px solid #111;border-radius:999px;background:#fff;font-size:.9rem;font-weight:700;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease" style-hover="background:#ffd84d;color:#111;transform:translateY(-3px) rotate(1deg);box-shadow:4px 5px 0 #111">▶ Get it on Play Store</a>
       </div>
 
-      <sc-if value="{{ hasWalk }}" hint-placeholder-val="{{ false }}">
-        <aside class="project-media" aria-label="EVIRA walkthrough video" style="display:grid;justify-items:center;gap:1rem">
-          <div style="position:relative;width:min(18rem,80vw);aspect-ratio:9/19.5;padding:.55rem;border-radius:2.6rem;background:#151515;box-shadow:0 30px 60px rgba(17,17,17,.22),inset 0 0 0 2px #2b2b2b">
-            <div style="position:absolute;top:1.1rem;left:50%;z-index:2;width:4.8rem;height:1.25rem;border-radius:999px;background:#151515;transform:translateX(-50%)"></div>
-            <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2.1rem;background:#eef3f6">
+      <aside class="project-media" aria-label="EVIRA walkthrough video" style="display:grid;justify-items:center;gap:1rem">
+        <div style="position:relative;width:min(18rem,80vw);aspect-ratio:9/19.5;padding:.55rem;border-radius:2.6rem;background:#151515;box-shadow:0 30px 60px rgba(17,17,17,.22),inset 0 0 0 2px #2b2b2b">
+          <div style="position:absolute;top:1.1rem;left:50%;z-index:2;width:4.8rem;height:1.25rem;border-radius:999px;background:#151515;transform:translateX(-50%)"></div>
+          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:2.1rem;background:#eef3f6">
+            <sc-if value="{{ hasWalk }}" hint-placeholder-val="{{ false }}">
               <video src="{{ walkVideo }}" autoplay="" muted="" loop="" playsinline="" style="display:block;width:100%;height:100%;object-fit:cover"></video>
-            </div>
+            </sc-if>
           </div>
-          <p style="margin:0;max-width:16rem;text-align:center;font-family:'Caveat Brush',cursive;font-size:1.3rem;line-height:1.15;color:#2440b8;transform:rotate(-1.5deg)">me using EVIRA, start to finish</p>
-        </aside>
-      </sc-if>
+        </div>
+        <p style="margin:0;max-width:16rem;text-align:center;font-family:'Caveat Brush',cursive;font-size:1.3rem;line-height:1.15;color:#2440b8;transform:rotate(-1.5deg)">me using EVIRA, start to finish</p>
+      </aside>
     </section>
 
     <!-- ============ PROJECT COMPASS ============ -->
