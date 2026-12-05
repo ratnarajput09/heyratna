@@ -207,13 +207,21 @@
       text-wrap: pretty;
     }
     .reader-notion-link {
-      display: inline-block;
-      margin-top: .35rem;
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      margin-top: .5rem;
+      padding: .55rem .9rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
       color: var(--ink);
       font-weight: 700;
-      text-decoration-color: var(--orange);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
+      text-decoration: none;
+    }
+    .visual .step-caption {
+      position: static;
+      display: block;
+      margin-top: .75rem;
     }
     .visual {
       position: relative;
@@ -708,6 +716,7 @@
       body { background-size: 72px 72px; }
       .site-header { padding-top: .8rem; padding-bottom: .8rem; }
       .reader { padding: .7rem .75rem 2rem; }
+      .reader-label { display: none; }
       .reader-intro { margin-bottom: 1rem; }
       .reader-note { font-size: 1rem; }
       .folder { padding-left: 1rem; }
@@ -724,8 +733,10 @@
       .branch-flow { grid-template-columns: minmax(82px, 1fr) 32px minmax(115px, 1.4fr); gap: .35rem; }
       .branch-root { padding: .75rem .4rem; font-size: .75rem; }
       .branch-leaves div { padding: .6rem; font-size: .7rem; }
-      .step-card { min-height: 175px; padding: .55rem; }
-      .step-icon { min-height: 65px; }
+      .step-row { grid-template-columns: 1fr; max-width: 26rem; gap: .6rem; padding-bottom: 0; }
+      .step-card { min-height: 0; display: grid; grid-template-columns: 3.5rem 4rem 1fr; align-items: center; gap: .6rem; padding: .65rem; }
+      .step-card:nth-child(2) { transform: none; }
+      .step-icon { min-height: 3.5rem; }
       .manual-layout { min-height: 245px; gap: .45rem; }
       .mock-panel { width: 67%; padding: .7rem; }
       .hand-note { max-width: 76px; font-size: 1rem; }
@@ -813,7 +824,7 @@
           <div class="step-card"><span class="step-number">STEP 01</span><div class="step-icon" aria-hidden="true">⌁</div><strong>Connect the EVIRA hardware</strong></div>
           <div class="step-card"><span class="step-number">STEP 02</span><div class="step-icon" aria-hidden="true">⌁ &nbsp; = &nbsp; ⌁</div><strong>Put phone and EVIRA on the same network</strong></div>
           <div class="step-card"><span class="step-number">STEP 03</span><div class="step-icon" aria-hidden="true">⌕</div><strong>Find the device</strong></div>
-        </div><span class="visual-caption">Flow sketch · setup sequence, not product screenshots</span>`
+        </div><span class="visual-caption step-caption">Flow sketch · setup sequence, not product screenshots</span>`
       },
       {
         section: "04 / Configuration",
