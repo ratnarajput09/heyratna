@@ -284,6 +284,9 @@ a{color:#111;text-decoration:none}
 a:hover{color:#d4491f}
 @keyframes rollMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rollWave{0%,100%{transform:translate(2.46rem,-1.08rem) rotate(15deg)}34%{transform:translate(2.7rem,-1.63rem) rotate(24deg)}68%{transform:translate(2.56rem,-1.33rem) rotate(11deg)}}
+@keyframes slateFloat{0%,100%{transform:translateY(0) rotate(var(--slate-rot))}50%{transform:translateY(-12px) rotate(var(--slate-rot-alt))}}
+@keyframes slateFloatReverse{0%,100%{transform:translateY(-8px) rotate(var(--slate-rot-alt))}50%{transform:translateY(5px) rotate(var(--slate-rot))}}
+@keyframes slateRail{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
 </helmet>
 
@@ -360,9 +363,9 @@ a:hover{color:#d4491f}
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:clamp(1.5rem,5vw,4rem);align-items:end;opacity:{{ rv.s3.o }};transform:translateY({{ rv.s3.y }});transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)">
         <div>
           <p style="margin:0;color:#6b6b66;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Off the clock</p>
-          <h2 style="margin:.7rem 0 0;font-family:'Caveat Brush',cursive;font-size:clamp(2.8rem,5.4vw,4.4rem);font-weight:400;line-height:.98">Not just the <span style="position:relative;z-index:0"><span style="position:absolute;z-index:-1;inset:.14em -.06em -.04em;background:#ffd84d;transform:rotate(-1.3deg) scaleX({{ rv.s3.mark }});transform-origin:left;transition:transform .6s cubic-bezier(.65,0,.35,1) .5s"></span>screens.</span></h2>
+          <h2 style="margin:.7rem 0 0;font-family:'Caveat Brush',cursive;font-size:clamp(2.8rem,5.4vw,4.4rem);font-weight:400;line-height:.98">I love making new friends wherever I go.</h2>
         </div>
-        <blockquote style="margin:0;padding-left:1.1rem;border-left:3px solid #2440b8;color:#33332f;font-size:1.02rem;line-height:1.65">Equal parts observer, collaborator, and chronic <em style="color:#d4491f">“why does this feel this way?”</em> noticer.</blockquote>
+        <blockquote style="margin:0;padding-left:1.1rem;border-left:3px solid #2440b8;color:#33332f;font-size:1.02rem;line-height:1.65">My favourite part of meeting new people is hearing their take on life, discovering their oddly specific humour, and most importantly, getting some really good movie recommendations.</blockquote>
       </div>
 
       <div sc-camel-on-mouse-enter="{{ openRoll }}" sc-camel-on-mouse-leave="{{ closeRoll }}" style="position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem 0;margin-top:5.5rem;opacity:{{ rv.s3.o }};transition:opacity .8s ease .2s">
@@ -373,7 +376,7 @@ a:hover{color:#d4491f}
             </sc-for>
           </div>
           <button type="button" sc-camel-on-click="{{ toggleRoll }}" aria-expanded="{{ rollOpen }}" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;width:16rem;min-height:9.3rem;padding:3.35rem 1.45rem 1.2rem;border:1.5px solid #111;border-radius:3px 3px 0 0;background:#dfe7f6;box-shadow:{{ folderShadow }};color:#111;text-align:left;cursor:pointer;transform:{{ folderT }};transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s">
-            <span style="position:absolute;top:-1.45rem;left:-1.5px;width:8.6rem;height:1.55rem;padding:.42rem .7rem;border:1.5px solid #111;border-bottom:0;border-radius:3px 3px 0 0;background:#dfe7f6;font-size:.54rem;font-weight:700;letter-spacing:.06em">ALL THE OTHER FRAMES</span>
+            <span style="position:absolute;top:-1.45rem;left:-1.5px;width:10.8rem;height:1.55rem;padding:.42rem .7rem;border:1.5px solid #111;border-bottom:0;border-radius:3px 3px 0 0;background:#dfe7f6;font-size:.54rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase">My favourites from the camera roll</span>
             <strong style="margin-top:auto;font-family:'Caveat Brush',cursive;font-size:1.4rem;font-weight:400">CAMERA ROLL</strong>
             <small style="margin-top:.2rem;color:#6b6b66;font-size:.62rem">hover or tap to open</small>
           </button>
@@ -407,13 +410,39 @@ a:hover{color:#d4491f}
           </sc-for>
         </ol>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #111;border-left:1.5px solid #111;margin-top:clamp(0rem,4vw,4.4rem)">
-        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
-          <div style="padding:1.4rem 1.2rem;border-right:1.5px solid #111;border-bottom:1.5px solid #111;background:#fff;opacity:{{ st.o }};transform:scale({{ st.sc }});transition:opacity .5s ease {{ st.d }},transform .6s cubic-bezier(.34,1.56,.64,1) {{ st.d }},background .2s ease" style-hover="background:#ffd84d">
-            <strong style="display:block;font-family:'Caveat Brush',cursive;font-size:2.6rem;font-weight:400;line-height:1">{{ st.big }}</strong>
-            <span style="display:block;margin-top:.4rem;color:#33332f;font-size:.84rem;line-height:1.4">{{ st.small }}</span>
-          </div>
-        </sc-for>
+      <div style="min-width:0;margin-top:clamp(0rem,4vw,4.4rem);overflow:hidden">
+        <div style="display:flex;width:max-content;gap:.85rem;padding:.8rem .5rem 1.2rem;animation:slateRail 18s linear infinite">
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-2deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">01 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(2deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">02 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-1deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">03 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(2deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">04 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-2deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">05 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(1deg)">
+            <span style="font-family:'Caveat Brush',cursive;font-size:1.05rem">06 · PLACEHOLDER</span>
+            <span style="position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;height:.55rem;border-radius:999px;background:#ffd84d"></span>
+          </article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-2deg)"></article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(2deg)"></article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-1deg)"></article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(2deg)"></article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(-2deg)"></article>
+          <article aria-hidden="true" style="position:relative;flex:0 0 13rem;height:12.5rem;padding:1.1rem;border:2px solid #ffd84d;border-radius:.9rem;background:#fff;box-shadow:7px 8px 0 rgba(255,216,77,.28);transform:rotate(1deg)"></article>
+        </div>
       </div>
     </section>
 
