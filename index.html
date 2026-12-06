@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<html><head><script src="aa77ae4c49f525bc.js"></script>
+<html><head>
+<script>try{if((!localStorage.getItem('scooterIntroSeen')||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scooter-intro-pending')}catch(e){}</script>
+<style>html.scooter-intro-pending{background:#0E0E10}html.scooter-intro-pending body{visibility:hidden}</style>
+<script>setTimeout(function(){document.documentElement.classList.remove('scooter-intro-pending')},12000)</script>
+<script src="aa77ae4c49f525bc.js"></script>
 <script src="feb8ddc9d0566a4f.js"></script>
 <script>
 window.__DC_SRC = "\nconst LINES = [\"Hi, I'm Ratna.\", \"I Design.\", \"I Think.\", \"I Question.\"];\n\nclass Component extends DCLogic {\n  state = { typed: ['', '', '', ''], line: 0, phase: 0, layout: null };\n  timers = [];\n  h1Ref = React.createRef();\n  m1 = React.createRef(); m2 = React.createRef(); m3 = React.createRef(); m4 = React.createRef();\n\n  componentDidMount() {\n    this.onResize = () => this.measure();\n    window.addEventListener('resize', this.onResize);\n    const go = () => { this.measure(); this.start(); };\n    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);\n  }\n  componentWillUnmount() { this.clear(); window.removeEventListener('resize', this.onResize); }\n  clear() { this.timers.forEach(clearTimeout); this.timers = []; }\n  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }\n\n  measure() {\n    const h1 = this.h1Ref.current;\n    if (!h1) return;\n    const fs = parseFloat(getComputedStyle(h1).fontSize);\n    const lh = fs * 0.93;\n    const widths = [this.m1, this.m2, this.m3, this.m4].map(r => r.current ? r.current.getBoundingClientRect().width : 0);\n    const gap = fs * 0.3;\n    const total = widths.reduce((a, b) => a + b, 0) + gap * 3;\n    const vw = window.innerWidth, vh = window.innerHeight;\n    const s = Math.min(1, (vw * 0.9) / total);\n    const rect = h1.getBoundingClientRect();\n    const top = rect.top + window.scrollY;\n    const ox = (vw - s * total) / 2 - rect.left;\n    const oy = vh / 2 - (s * lh) / 2 - top;\n    const xs = []; let acc = 0;\n    widths.forEach((w) => { xs.push(ox + acc * s); acc += w + gap; });\n    this.setState({ layout: { s, oy, xs, lh } });\n  }\n\n  start() {\n    this.clear();\n    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n    if (reduce) return this.finish();\n    this.setState({ typed: ['', '', '', ''], line: 0, phase: 0, skipped: false });\n    const speed = this.props.typeSpeed ?? 70;\n    let t = 600;\n    LINES.forEach((text, li) => {\n      for (let i = 1; i <= text.length; i++) {\n        this.later(() => this.setState(s => {\n          const typed = [...s.typed]; typed[li] = text.slice(0, i);\n          return { typed, line: li };\n        }), t);\n        t += speed;\n      }\n      t += speed * 2;\n    });\n    const hold = this.props.holdTime ?? 700;\n    this.later(() => this.setState({ phase: 1 }), t + hold);\n    this.later(() => this.setState({ phase: 2 }), t + hold + 2300);\n    this.later(() => this.setState({ phase: 3 }), t + hold + 2900);\n  }\n\n  finish() {\n    this.clear();\n    this.setState({ typed: [...LINES], line: 3, phase: 3, skipped: true });\n  }\n\n  renderVals() {\n    const { typed, line, phase, layout } = this.state;\n    const typing = phase === 0;\n    const caret = React.createElement('span', {\n      'aria-hidden': true,\n      style: { display: 'inline-block', width: '.07em', height: '.8em', marginLeft: '.06em', background: '#111', verticalAlign: '-.05em', animation: 'caretBlink 1s step-end infinite' }\n    });\n    const caretOn = (i) => (typing && line === i) || (phase === 3 && i === 3);\n    const t = (i) => {\n      if (!layout) return 'none';\n      if (typing) return `translate(${layout.xs[i]}px, ${layout.oy}px) scale(${layout.s})`;\n      return `translate(0px, ${i * layout.lh}px) scale(1)`;\n    };\n    const tr = (i) => typing ? 'opacity .3s ease' : `transform 1.1s cubic-bezier(.65,0,.35,1) ${i * 90}ms, opacity .3s ease`;\n    const show = phase >= 1;\n    const instant = phase === 3 && this.state.skipped;\n    const STORY = [\n      [['I started with'], ['UI:', 'h'], ['colours, typography, layouts. I still love that part.']],\n      [['Real products taught me that'], ['polish is only half of it.', 'h'], ['If a user gets confused, the design'], [\"isn't doing its job.\", 'r']],\n      [['Now I think about'], ['how things feel,', 'h'], ['how quickly they make sense, and how small decisions add up. Still learning every day, across design, product and business, without losing the creativity.']]\n    ];\n    let wi = 0;\n    const step = 22;\n    const words = STORY.map(chunks => {\n      const list = [];\n      chunks.forEach(([text, kind]) => text.split(' ').forEach(t => list.push({ t, kind })));\n      return list;\n    });\n    const total = words.reduce((a, l) => a + l.length, 0) * step + STORY.length * 140;\n    let hi = 0;\n    const paras = words.map((list, pi) => ({\n      words: list.map((w, i) => {\n        const next = list[i + 1];\n        const joined = w.kind && next && next.kind === w.kind;\n        const d = instant ? 0 : wi++ * step + pi * 140;\n        const hd = instant ? 0 : total + 150 + (w.kind ? hi++ * 45 : 0);\n        return {\n          t: joined ? w.t + '\\u00a0' : w.t,\n          sp: joined || !next ? '' : ' ',\n          o: show ? 1 : 0,\n          blur: show ? '0px' : '6px',\n          y: show ? '0px' : '0.5em',\n          d: d + 'ms',\n          hd: hd + 'ms',\n          hlColor: w.kind === 'h' ? '#ffd84d' : w.kind === 'r' ? 'rgba(212,73,31,.22)' : 'transparent',\n          hlSize: show && w.kind ? '100%' : '0%',\n          color: w.kind === 'r' ? '#d4491f' : w.kind ? '#111' : '#33332f',\n          weight: w.kind ? 600 : 400\n        };\n      })\n    }));\n    const hov = this.state.hov;\n    const setH = (k) => () => this.setState({ hov: k });\n    return {\n      paras,\n      hWorkOn: setH('work'), hHireOn: setH('hire'), hWhoOn: setH('who'), hOff: setH(null),\n      workColor: hov === 'work' ? '#ffd84d' : '#fbfbfa',\n      workLift: hov === 'work' ? 'translateY(-3px) rotate(-1deg)' : 'none',\n      workShadow: hov === 'work' ? '4px 5px 0 #ffd84d' : '0 0 0 transparent',\n      workArrow: hov === 'work' ? '6px' : '0px',\n      hireFill: hov === 'hire' ? 1 : 0,\n      hireLift: hov === 'hire' ? 'translateY(-3px) rotate(1deg)' : 'none',\n      hireShadow: hov === 'hire' ? '4px 5px 0 #111' : '0 0 0 transparent',\n      whoColor: hov === 'who' ? '#d4491f' : '#111',\n      whoLine: hov === 'who' ? 1 : 0,\n      restScale: phase >= 2 ? 1 : 0.92,\n      noteDrop: phase >= 2 ? '0px' : '-28px',\n      noteSpin: phase >= 2 ? '0deg' : '-8deg',\n      noteSpin2: phase >= 2 ? '0deg' : '7deg',\n      h1Ref: this.h1Ref, m1: this.m1, m2: this.m2, m3: this.m3, m4: this.m4,\n      ready: layout ? 1 : 0,\n      t1: t(0), t2: t(1), t3: t(2), t4: t(3),\n      tr1: tr(0), tr2: tr(1), tr3: tr(2), tr4: tr(3),\n      l1: typed[0], l2: typed[1], l3: typed[2], l4: typed[3],\n      c1: caretOn(0), c2: caretOn(1), c3: caretOn(2), c4: caretOn(3),\n      caret,\n      markScale: typed[1].length === LINES[1].length ? 1 : 0,\n      storyOpacity: phase >= 1 ? 1 : 0,\n      storyShift: phase >= 1 ? '0' : '14px',\n      restOpacity: phase >= 2 ? 1 : 0,\n      restShift: phase >= 2 ? '0' : '14px',\n      headerOpacity: phase >= 3 ? 1 : 0,\n      headerShift: phase >= 3 ? '0' : '-10px',\n      showReplay: phase === 3 && (this.props.showReplay ?? true),\n      showSkipHint: typing,\n      skip: () => { if (this.state.phase < 3) this.finish(); },\n      replay: (e) => { e.stopPropagation(); this.start(); }\n    };\n  }\n}\n";
@@ -16,10 +20,53 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onResize = () => this.measure();
     window.addEventListener('resize', this.onResize);
-    const go = () => { this.measure(); this.start(); };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+    this.waitingForScooterReveal = true;
+    this.replayPending = false;
+    this.introStarted = false;
+    this.fontsReady = false;
+    this.startRequested = false;
+    this.startMyIntro = () => {
+      if (this.introStarted) return;
+      this.startRequested = true;
+      if (!this.fontsReady) return;
+      this.startRequested = false;
+      this.introStarted = true;
+      clearTimeout(this.introSafetyTimer);
+      this.measure();
+      this.start();
+    };
+    this.onScooterReveal = () => {
+      if (this.waitingForScooterReveal) {
+        this.waitingForScooterReveal = false;
+      } else if (this.replayPending) {
+        this.replayPending = false;
+      } else {
+        return;
+      }
+      this.startMyIntro();
+    };
+    document.addEventListener('scooter-intro:reveal', this.onScooterReveal);
+    this.introSafetyTimer = setTimeout(() => {
+      if (this.introStarted) return;
+      this.waitingForScooterReveal = false;
+      this.fontsReady = true;
+      this.startMyIntro();
+    }, 12000);
+    if (window.scooterIntroRevealed) this.onScooterReveal();
+    const go = () => {
+      this.fontsReady = true;
+      this.measure();
+      if (this.startRequested) this.startMyIntro();
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
   }
-  componentWillUnmount() { this.clear(); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    this.clear();
+    clearTimeout(this.introSafetyTimer);
+    document.removeEventListener('scooter-intro:reveal', this.onScooterReveal);
+    window.removeEventListener('resize', this.onResize);
+    document.documentElement.classList.remove('home-intro-started');
+  }
   clear() { this.timers.forEach(clearTimeout); this.timers = []; }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
 
@@ -44,6 +91,7 @@ class Component extends DCLogic {
 
   start() {
     this.clear();
+    document.documentElement.classList.add('home-intro-started');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return this.finish();
     this.setState({ typed: ['', '', '', ''], line: 0, phase: 0, skipped: false });
@@ -155,8 +203,18 @@ class Component extends DCLogic {
       headerShift: phase >= 3 ? '0' : '-10px',
       showReplay: phase === 3 && (this.props.showReplay ?? true),
       showSkipHint: typing,
-      skip: () => { if (this.state.phase < 3) this.finish(); },
-      replay: (e) => { e.stopPropagation(); this.start(); }
+      skip: () => {
+        if (document.documentElement.classList.contains('scooter-intro-running')) return;
+        if (this.state.phase < 3) this.finish();
+      },
+      replay: (e) => {
+        e.stopPropagation();
+        this.clear();
+        this.introStarted = false;
+        this.replayPending = true;
+        this.setState({ typed: ['', '', '', ''], line: 0, phase: 0, skipped: false });
+        window.ScooterIntro.play();
+      }
     };
   }
 }
@@ -284,6 +342,8 @@ class Component extends DCLogic {
 </style>
 <style>
 html,body{margin:0;background:#fbfbfa;color:#111;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero-static-fallback{position:absolute;inset:0;line-height:.93}
+html.home-intro-started .hero-static-fallback,html.scooter-intro-running .hero-static-fallback{display:none}
 @media(pointer:fine){*,*::before,*::after{cursor:none!important}}
 .sunflower-cursor{position:fixed;left:0;top:0;width:72px;height:72px;object-fit:contain;pointer-events:none;z-index:2147483647;opacity:0;transform:translate3d(-100px,-100px,0);transform-origin:center;will-change:transform;transition:opacity .12s ease,filter .18s ease;filter:drop-shadow(0 3px 4px rgba(17,17,17,.12))}
 .sunflower-cursor.is-visible{opacity:1}
@@ -313,6 +373,7 @@ a:hover{color:#d4491f}
         <p style="margin:0;color:#6b6b66;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:{{ storyOpacity }};transition:opacity .7s ease">India · designing at a startup</p>
 
         <h1 ref="{{ h1Ref }}" aria-label="Hi, I'm Ratna. I Design. I Think. I Question." style="position:relative;z-index:5;margin:.75rem 0 0;height:3.72em;font-family:'Caveat Brush',cursive;font-size:clamp(3.6rem,8vw,8rem);font-weight:400;letter-spacing:-.02em;line-height:.93">
+          <span class="hero-static-fallback">Hi, I'm Ratna.<br>I Design.<br>I Think.<br>I Question.</span>
           <span ref="{{ m1 }}" aria-hidden="true" style="position:absolute;visibility:hidden;white-space:nowrap">Hi, I'm Ratna.</span>
           <span ref="{{ m2 }}" aria-hidden="true" style="position:absolute;visibility:hidden;white-space:nowrap;padding:0 .08em">I Design.</span>
           <span ref="{{ m3 }}" aria-hidden="true" style="position:absolute;visibility:hidden;white-space:nowrap">I Think.</span>
@@ -396,10 +457,53 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onResize = () => this.measure();
     window.addEventListener('resize', this.onResize);
-    const go = () => { this.measure(); this.start(); };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+    this.waitingForScooterReveal = true;
+    this.replayPending = false;
+    this.introStarted = false;
+    this.fontsReady = false;
+    this.startRequested = false;
+    this.startMyIntro = () => {
+      if (this.introStarted) return;
+      this.startRequested = true;
+      if (!this.fontsReady) return;
+      this.startRequested = false;
+      this.introStarted = true;
+      clearTimeout(this.introSafetyTimer);
+      this.measure();
+      this.start();
+    };
+    this.onScooterReveal = () => {
+      if (this.waitingForScooterReveal) {
+        this.waitingForScooterReveal = false;
+      } else if (this.replayPending) {
+        this.replayPending = false;
+      } else {
+        return;
+      }
+      this.startMyIntro();
+    };
+    document.addEventListener('scooter-intro:reveal', this.onScooterReveal);
+    this.introSafetyTimer = setTimeout(() => {
+      if (this.introStarted) return;
+      this.waitingForScooterReveal = false;
+      this.fontsReady = true;
+      this.startMyIntro();
+    }, 12000);
+    if (window.scooterIntroRevealed) this.onScooterReveal();
+    const go = () => {
+      this.fontsReady = true;
+      this.measure();
+      if (this.startRequested) this.startMyIntro();
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go);
   }
-  componentWillUnmount() { this.clear(); window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    this.clear();
+    clearTimeout(this.introSafetyTimer);
+    document.removeEventListener('scooter-intro:reveal', this.onScooterReveal);
+    window.removeEventListener('resize', this.onResize);
+    document.documentElement.classList.remove('home-intro-started');
+  }
   clear() { this.timers.forEach(clearTimeout); this.timers = []; }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
 
@@ -424,6 +528,7 @@ class Component extends DCLogic {
 
   start() {
     this.clear();
+    document.documentElement.classList.add('home-intro-started');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return this.finish();
     this.setState({ typed: ['', '', '', ''], line: 0, phase: 0, skipped: false });
@@ -535,12 +640,35 @@ class Component extends DCLogic {
       headerShift: phase >= 3 ? '0' : '-10px',
       showReplay: phase === 3 && (this.props.showReplay ?? true),
       showSkipHint: typing,
-      skip: () => { if (this.state.phase < 3) this.finish(); },
-      replay: (e) => { e.stopPropagation(); this.start(); }
+      skip: () => {
+        if (document.documentElement.classList.contains('scooter-intro-running')) return;
+        if (this.state.phase < 3) this.finish();
+      },
+      replay: (e) => {
+        e.stopPropagation();
+        this.clear();
+        this.introStarted = false;
+        this.replayPending = true;
+        this.setState({ typed: ['', '', '', ''], line: 0, phase: 0, skipped: false });
+        window.ScooterIntro.play();
+      }
     };
   }
 }
 </script>
-
-
+<script>
+window.SCOOTER_INTRO_CONFIG = {
+  font: "'Caveat Brush', cursive",
+  askTimeout: 6,
+  lines: {
+    hello: "Oh, hi! I'm really glad you're here.",
+    tour: "Got a minute? I'd love to show you around.",
+    ask: "Ready to hop on?",
+    yes: "Let's ride →",
+    no: "Skip to the site",
+    ride: "Let's take a ride. You'll get to know me, and the work I've done."
+  }
+};
+</script>
+<script type="module" src="scooter-intro%20(1).js"></script>
 </body></html>
