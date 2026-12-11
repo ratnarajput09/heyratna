@@ -6,7 +6,7 @@
  * Usage (at the end of <body>):
  *   <script type="module" src="scooter-intro.js"></script>
  *
- * - Plays once per visitor (remembered in localStorage). Add ?intro to the URL to force it.
+ * - Plays on each normal page load. Add ?intro to the URL to explicitly force it.
  * - Skipped for people who prefer reduced motion.
  * - Style: smooth glossy 3D by default. Set window.SCOOTER_INTRO_CONFIG = { outline: true } for cartoon ink outlines.
  * - Skip button + Esc key. Optional engine sound (only after the visitor clicks "Sound").
@@ -16,7 +16,7 @@
  *                              Also sets window.scooterIntroRevealed = true
  *     "scooter-intro:done"   – the overlay is gone. Also sets window.scooterIntroDone = true
  * - Optional, to avoid any flash of the homepage before the intro: put this in <head>
- *     <script>try{if((!localStorage.getItem('scooterIntroSeen')||/[?&]intro\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scooter-intro-pending')}catch(e){}</script>
+ *     <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('scooter-intro-pending')}catch(e){}</script>
  *     <style>html.scooter-intro-pending{background:#0E0E10}html.scooter-intro-pending body{visibility:hidden}</style>
  * - Replay from anywhere:  window.ScooterIntro.play()
  */
@@ -101,9 +101,7 @@ function finish() {
 }
 
 function shouldPlay() {
-  if (CONFIG.force || /[?&]intro\b/.test(location.search)) return true;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  try { if (localStorage.getItem(CONFIG.storageKey)) return false; } catch (e) {}
   return true;
 }
 
